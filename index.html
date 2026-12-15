@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5" />
+  <meta name="theme-color" content="#1C1C1E" />
+  <meta name="description" content="Trivo-M — luxury on-demand home, apartment, and commercial cleaning with member rates, reward points, and Smart Lock entry." />
+  <meta name="color-scheme" content="dark" />
+  <title>Trivo-M | Spotless Spaces, Effortlessly</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./favicon.svg" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#1C1C1E;--elev:#2A2A2D;--elev-2:#323236;--soft:#242426;
+      --text:#FFFFFF;--muted:#A0A0A5;--line:#3A3A3E;--line-soft:#444448;
+      --coral:#E86C3A;--coral-soft:rgba(232,108,58,0.14);
+      --nav-h:78px;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;padding:0;background:#111113;color:var(--text);font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
+    body{min-height:100dvh;display:flex;justify-content:center;width:100%}
+    img{display:block;max-width:100%;height:auto}
+    button{font:inherit;color:inherit;background:none;border:none;padding:0;margin:0;cursor:pointer}
+    input,select,textarea{font:inherit;color:inherit;background:none;border:none;outline:none;min-width:0}
+    a{color:inherit;text-decoration:none}
+    .app{width:100%;max-width:100%;min-height:100dvh;background:var(--bg);position:relative;overflow-x:hidden}
+    .screen{display:none;min-height:100dvh;padding-bottom:calc(var(--nav-h) + 20px + var(--safe-bottom));overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+    .screen.active{display:block}
+    .top-safe{padding-top:calc(14px + var(--safe-top))}
+    .px{padding-left:20px;padding-right:20px}
+    .sticky-top{position:sticky;top:0;z-index:30;background:rgba(28,28,30,0.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+    .hidden{display:none !important}
+    .brand{display:inline-flex;flex-direction:column;align-items:flex-start;gap:6px}
+    .brand-wordmark{font-size:16px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;color:#fff;line-height:1}
+    .brand-underline{width:54px;height:3px;background:var(--coral);border-radius:999px}
+    .brand.center{align-items:center}
+    .brand.center .brand-wordmark{font-size:28px;letter-spacing:0.08em}
+    .brand.center .brand-underline{width:80px;height:4px;margin-top:2px}
+    .top-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+    .search-pill{width:100%;min-height:52px;background:var(--elev);border:1px solid #3C3C40;border-radius:999px;padding:12px 18px;display:flex;align-items:center;gap:12px;color:var(--muted);text-align:left}
+    .search-pill span{font-size:15px;font-weight:500;color:#D2D2D6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .search-pill .ico{flex-shrink:0;color:#D2D2D6}
+    .search-pill input{flex:1;background:transparent;color:#fff;font-size:15px}
+    .search-pill input::placeholder{color:#8E8E93}
+    .bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:100%;min-height:calc(var(--nav-h) + var(--safe-bottom));background:rgba(42,42,45,0.98);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid #3A3A3D;display:flex;align-items:flex-start;justify-content:space-around;padding:0 8px calc(8px + var(--safe-bottom));z-index:50}
+    .nav-item{position:relative;flex:1;min-width:54px;max-width:98px;min-height:58px;padding:12px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#8E8E93;font-size:11px;font-weight:600}
+    .nav-item .nav-indicator{position:absolute;top:0;left:18%;right:18%;height:3px;border-radius:0 0 3px 3px;background:transparent}
+    .nav-item.active{color:#fff}
+    .nav-item.active .nav-indicator{background:var(--coral)}
+    .nav-item svg{width:22px;height:22px;display:block}
+    .btn-primary{width:100%;min-height:52px;padding:14px 22px;border-radius:999px;background:#fff;color:#1C1C1E;font-size:16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:opacity .2s ease,transform .1s ease}
+    .btn-primary:active{transform:translateY(1px)}
+    .btn-primary:disabled{opacity:.72;cursor:default}
+    .btn-text{min-height:44px;padding:10px 8px;color:#fff;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+    .btn-text .arrow{font-size:18px;line-height:1}
+    .mini-btn{min-height:38px;padding:8px 14px;border-radius:999px;background:#3A3A3E;border:1px solid #4A4A4F;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
+    .mini-btn.white{background:#fff;color:#1C1C1E;border-color:#fff}
+    .quick-demo-btn{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--coral);background:var(--coral-soft);color:#F7C9B9;font-size:13px;font-weight:700;margin-top:4px}
+    .onboard{padding:18px 24px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:calc(100dvh - var(--nav-h) - 110px - var(--safe-top) - var(--safe-bottom))}
+    .onboard .illus{width:min(100%,320px);aspect-ratio:1/0.9;display:flex;align-items:center;justify-content:center;margin:8px auto 6px}
+    .onboard .illus svg{width:100%;height:100%}
+    .onboard h1{margin:10px 0 10px;font-size:clamp(28px,7.4vw,36px);line-height:1.14;font-weight:800;letter-spacing:-0.01em}
+    .onboard p{margin:0 0 24px;font-size:16px;line-height:1.6;color:#D5D5D8;max-width:320px}
+    .onboard .actions{width:100%;max-width:340px;margin-top:auto;padding-top:10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+    .onboard .secondary-link{margin-top:12px;color:#D5D5D8;font-size:14px;font-weight:500;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+    .onboard .secondary-link span:first-child{text-decoration:underline;text-underline-offset:3px}
+    .bio-home{margin-top:12px;padding:14px;border-radius:16px;background:var(--soft);border:1px solid #45454A;width:100%;max-width:340px;text-align:left}
+    .bio-home .t{font-size:13px;font-weight:700;margin:0 0 4px}
+    .bio-home .s{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+    .hero{position:relative;min-height:430px;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(18px + var(--safe-top)) 20px 28px;overflow:hidden;background:#333}
+    .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.82) brightness(.76)}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.1) 28%,rgba(0,0,0,.55) 70%,rgba(28,28,30,.97) 100%)}
+    .hero-content{position:relative;z-index:2}
+    .hero-top{position:absolute;top:calc(16px + var(--safe-top));left:20px;right:20px;z-index:3;display:flex;flex-direction:column;gap:18px}
+    .hero .eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#F0F0F0;margin-bottom:10px}
+    .hero h2{margin:0 0 16px;font-size:clamp(30px,8vw,42px);line-height:1.08;font-weight:800;letter-spacing:-0.02em;max-width:350px}
+    .hero .book-link{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:#fff;min-height:44px}
+    .member-bar{width:100%;background:var(--coral);color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;text-align:left}
+    .member-bar .hello{font-size:17px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .member-bar .status{font-size:15px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:8px}
+    .section{padding:28px 0 0}
+    .section-head{padding:0 20px;margin-bottom:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+    .section-kicker{margin:0;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .section-title{margin:6px 0 0;font-size:22px;font-weight:800;color:#fff}
+    .section-sub{margin:8px 0 0;font-size:14px;color:var(--muted);line-height:1.5}
+    .h-scroll{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:2px 20px 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .h-scroll::-webkit-scrollbar{display:none}
+    .rec-card{position:relative;flex:0 0 auto;width:min(78vw,300px);min-width:min(260px,calc(100vw - 64px));aspect-ratio:.82;min-height:320px;border-radius:16px;overflow:hidden;scroll-snap-align:start;background:#444;text-align:left}
+    .rec-card img,.dest-card img,.wide-card img,.tier-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.76)}
+    .grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.12) 62%,transparent)}
+    .card-content{position:absolute;left:18px;right:18px;bottom:18px;z-index:2}
+    .card-content h3{margin:0;font-size:clamp(23px,6vw,31px);line-height:1.12;font-weight:800;letter-spacing:-0.01em}
+    .card-content p{margin:6px 0 0;font-size:15px;color:#EFEFEF;font-weight:500}
+    .badge-lock{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;background:rgba(42,42,45,.72);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#fff;margin-bottom:12px}
+    .dest-card{position:relative;flex:0 0 auto;width:min(72vw,270px);min-width:min(240px,calc(100vw - 72px));aspect-ratio:.8;min-height:300px;border-radius:16px;overflow:hidden;scroll-snap-align:start;background:#444;text-align:left}
+    .wide-card{position:relative;flex:0 0 auto;width:min(84vw,340px);min-width:min(280px,calc(100vw - 56px));aspect-ratio:1.35;min-height:220px;border-radius:16px;overflow:hidden;scroll-snap-align:start;background:#444;text-align:left}
+    .wide-card .card-content h3{font-size:clamp(21px,5.6vw,28px)}
+    .tier-card{position:relative;flex:0 0 auto;width:min(62vw,240px);min-width:min(210px,calc(100vw - 80px));aspect-ratio:.88;min-height:260px;border-radius:16px;overflow:hidden;scroll-snap-align:start;background:#444;text-align:left}
+    .tier-card .card-content h3{font-size:24px}
+    .service-card{flex:0 0 auto;width:min(70vw,260px);min-width:min(220px,calc(100vw - 70px));min-height:170px;border-radius:16px;background:var(--elev);border:1px solid var(--line);padding:20px;scroll-snap-align:start;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
+    .service-card .svc-ico{width:44px;height:44px;border-radius:14px;background:var(--coral-soft);display:flex;align-items:center;justify-content:center;color:var(--coral)}
+    .service-card h3{margin:18px 0 6px;font-size:20px;font-weight:800;line-height:1.2}
+    .service-card p{margin:0;color:var(--muted);font-size:13px;font-weight:600}
+    .page-intro h1{margin:0;font-size:clamp(30px,7.5vw,38px);font-weight:800}
+    .page-intro p{margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.6}
+    .filter-row{display:flex;gap:10px;overflow-x:auto;padding:14px 20px 4px;scrollbar-width:none}
+    .filter-row::-webkit-scrollbar{display:none}
+    .chip{flex:0 0 auto;min-height:44px;padding:10px 16px;border-radius:999px;background:var(--elev);border:1px solid #3E3E42;color:#E8E8EA;font-size:13px;font-weight:700;white-space:nowrap}
+    .chip.active{background:#F2F2F2;color:#1C1C1E;border-color:#F2F2F2}
+    .listing{margin:14px 20px;background:var(--elev);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+    .listing-img{position:relative;aspect-ratio:16/10;min-height:170px;background:#444}
+    .listing-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.88)}
+    .save-btn{position:absolute;top:12px;right:12px;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:999px;background:rgba(28,28,30,.6);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;color:#fff;border:1px solid rgba(255,255,255,.14)}
+    .save-btn.saved{color:var(--coral);background:rgba(28,28,30,.78)}
+    .listing-body{padding:16px}
+    .listing-brand{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#D4D4D8;margin-bottom:6px}
+    .listing-name{margin:0;font-size:clamp(20px,5.2vw,24px);line-height:1.2;font-weight:800}
+    .listing-loc{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+    .listing-foot{margin-top:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .price{font-size:21px;font-weight:800;color:#fff}
+    .price span{font-size:13px;font-weight:600;color:var(--muted)}
+    .points-tag{font-size:12px;font-weight:800;color:#F7C9B9;background:var(--coral-soft);border:1px solid rgba(232,108,58,.3);border-radius:999px;padding:7px 11px}
+    .wish-empty{padding:34px 20px;text-align:center;color:var(--muted)}
+    .wish-empty h3{color:#fff;font-size:20px;margin:0 0 8px}
+    .wish-empty p{margin:0;line-height:1.6}
+    .booking-card{margin:14px 20px;background:var(--elev);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+    .booking-head{display:flex;gap:14px;padding:14px}
+    .booking-thumb{width:88px;height:88px;min-width:88px;border-radius:12px;object-fit:cover;background:#444}
+    .booking-body{flex:1;min-width:0}
+    .booking-body h3{margin:0;font-size:19px;font-weight:800;line-height:1.2}
+    .booking-body p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+    .pill{display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+    .pill.ok{background:rgba(52,199,89,.14);color:#7EE09A;border:1px solid rgba(52,199,89,.25)}
+    .pill.warn{background:rgba(255,69,58,.12);color:#FF9A93;border:1px solid rgba(255,69,58,.2)}
+    .pill.coral{background:var(--coral-soft);color:#F7C9B9;border:1px solid rgba(232,108,58,.3)}
+    .booking-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 14px 14px}
+    .booking-meta div{background:var(--soft);border-radius:12px;padding:10px 12px}
+    .booking-meta .k{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+    .booking-meta .v{display:block;font-size:13px;font-weight:700;line-height:1.4}
+    .booking-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px 14px}
+    .booking-actions .mini-btn{min-height:46px;font-size:12px}
+    .back-row{padding:10px 20px;display:flex;align-items:center;gap:10px}
+    .back-btn{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff}
+    .page-h{margin:0;font-size:28px;font-weight:800}
+    .chat-wrap{padding:24px 20px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100dvh - 200px - var(--safe-bottom));text-align:center}
+    .chat-wrap h2{margin:18px 0 14px;font-size:clamp(27px,7vw,36px);font-weight:800}
+    .chat-wrap p{margin:0;color:#D7D7DA;font-size:15px;line-height:1.7;max-width:340px}
+    .chat-thread{padding:0 20px 20px}
+    .chat-sub{display:flex;align-items:center;gap:10px;padding:0 20px 12px;color:var(--muted);font-size:13px}
+    .msg-row{display:flex;margin:12px 0}
+    .msg-row.them{justify-content:flex-start}
+    .msg-row.me{justify-content:flex-end}
+    .msg{max-width:80%;padding:12px 14px;border-radius:16px;background:var(--elev);font-size:14px;line-height:1.5}
+    .msg-row.me .msg{background:var(--coral);color:#fff}
+    .msg-time{font-size:10px;color:#8E8E93;margin-top:6px}
+    .chat-compose{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 20px;background:rgba(28,28,30,.96);border-top:1px solid var(--line);z-index:5}
+    .chat-compose input{flex:1;min-height:46px;padding:10px 14px;border-radius:999px;background:var(--elev);border:1px solid var(--line);font-size:14px}
+    .chat-compose button{width:46px;height:46px;min-width:46px;border-radius:999px;background:var(--coral);display:flex;align-items:center;justify-content:center}
+    /* Modal sheets, forms and member hub */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:80}
+    .modal-backdrop.open{display:flex}
+    .modal-sheet{width:100%;max-width:100%;max-height:min(94dvh,960px);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:#1C1C1E;border-radius:24px 24px 0 0;padding:10px 20px calc(24px + var(--safe-bottom));border-top:1px solid #3A3A3D;overscroll-behavior:contain}
+    .sheet-handle{width:42px;height:5px;border-radius:999px;background:#5A5A5E;margin:6px auto 14px}
+    .modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .modal-head h2{margin:0;font-size:clamp(27px,7vw,35px);line-height:1.15;font-weight:800}
+    .modal-head p{margin:9px 0 0;color:#D2D2D6;font-size:14px;line-height:1.6}
+    .close-x{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;line-height:1;flex-shrink:0;background:#2A2A2D}
+    .field{margin-bottom:16px}
+    .field label,.field .label{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#D7D7DA;margin-bottom:8px}
+    .input-wrap{position:relative;display:flex;align-items:center;gap:10px;border-bottom:1px solid #6A6A6E;padding:8px 0;min-height:50px;transition:border-color .15s ease}
+    .input-wrap:focus-within{border-bottom-color:#fff}
+    .input-wrap.invalid{border-bottom-color:#FF9A86}
+    .input-wrap input,.input-wrap select,.input-wrap textarea{flex:1;width:100%;font-size:16px;color:#fff;padding:6px 0;background:transparent;resize:vertical}
+    .input-wrap input::placeholder,.input-wrap textarea::placeholder{color:#7E7E83}
+    .input-wrap select option{color:#111;background:#fff}
+    .input-affix{min-width:48px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;color:#DADADD;font-size:13px;font-weight:700}
+    .field-error{display:none;color:#FF9A86;font-size:12px;line-height:1.5;margin-top:8px}
+    .field-error.show{display:block}
+    .field-hint{display:none;color:#7EE09A;font-size:12px;line-height:1.5;margin-top:8px}
+    .field-hint.show{display:block}
+    .row-between{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:8px 0}
+    .row-between .lbl{font-size:15px;font-weight:600;color:#F2F2F2}
+    .toggle{width:52px;height:30px;border-radius:999px;background:#6A6A6E;position:relative;flex-shrink:0;transition:background .2s ease}
+    .toggle::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s ease}
+    .toggle.on{background:var(--coral)}
+    .toggle.on::after{transform:translateX(22px)}
+    .check-row{display:flex;align-items:flex-start;gap:14px;padding:10px 0}
+    .checkbox{width:24px;height:24px;min-width:24px;border-radius:6px;border:2px solid #CFCFD2;display:flex;align-items:center;justify-content:center;margin-top:2px}
+    .checkbox.checked{background:var(--coral);border-color:var(--coral)}
+    .check-row p{margin:0;color:#D7D7DA;font-size:13px;line-height:1.6}
+    .help-list{margin-top:24px;border-top:1px solid #3D3D41}
+    .help-row{width:100%;text-align:left;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:17px 0;border-bottom:1px solid #3D3D41;min-height:56px}
+    .help-row .t{font-size:16px;font-weight:600;color:#F2F2F2}
+    .help-row .s{font-size:13px;color:#CFCFD2;margin-top:6px;line-height:1.5}
+    .help-row .chev{color:#DADADD;font-size:22px;line-height:1;padding-left:10px}
+    .form-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .phone-grid{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px}
+    .strength{display:flex;gap:6px;margin-top:10px}
+    .strength span{flex:1;height:4px;border-radius:999px;background:#4A4A4E}
+    .strength span.on{background:var(--coral)}
+    .strength span.good{background:#34C759}
+    .pw-check{margin-top:10px;display:grid;gap:6px}
+    .pw-check div{font-size:12px;color:#A8A8AD}
+    .pw-check div.ok{color:#7EE09A}
+    .spinner{width:18px;height:18px;border:2px solid rgba(28,28,30,.25);border-top-color:#1C1C1E;border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .mt-8{margin-top:8px}.mt-16{margin-top:16px}.mt-24{margin-top:24px}
+    .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(16px);bottom:calc(var(--nav-h) + 18px + var(--safe-bottom));background:#F2F2F2;color:#1C1C1E;padding:12px 18px;border-radius:14px;font-size:13px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.35);z-index:120;opacity:0;pointer-events:none;transition:all .2s ease;max-width:calc(100vw - 40px);text-align:center}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .hub-wrap{padding:18px 20px 0}
+    .member-card{position:relative;border-radius:22px;padding:20px;background:linear-gradient(145deg,#3A3A3D 0%,#242426 45%,#5A3328 100%);border:1px solid #4A4A4E;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+    .member-card:before{content:'';position:absolute;right:-20px;top:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(232,108,58,.45),rgba(232,108,58,0) 70%)}
+    .member-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;position:relative}
+    .member-card .tier{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#F2C1AE;margin-bottom:8px}
+    .member-card .name{font-size:clamp(23px,6vw,29px);font-weight:800;line-height:1.15;margin:0}
+    .member-card .num{margin-top:10px;font-size:13px;color:#E2E2E4;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .copy-btn{min-height:32px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:11px;font-weight:700;color:#fff}
+    .member-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px;position:relative}
+    .stat{background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px;min-width:0}
+    .stat .k{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#D4D4D8;display:block;margin-bottom:6px}
+    .stat .v{font-size:21px;font-weight:800;color:#fff;display:block}
+    .stat .s{font-size:11px;color:#D8D8DB;margin-top:4px;display:block}
+    .progress-ring{width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--coral) calc(var(--pct)*1%),rgba(255,255,255,.12) 0);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .progress-ring span{width:44px;height:44px;border-radius:50%;background:#2F2B2A;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+    .hub-section{margin-top:20px;background:var(--elev);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+    .hub-section-head{padding:16px 16px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .hub-section-head h3{margin:0;font-size:16px;font-weight:800}
+    .hub-section-head p{margin:5px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+    .hub-row{padding:14px 16px;border-bottom:1px solid #3B3B3F;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+    .hub-row:last-child{border-bottom:none}
+    .hub-row .l{min-width:0;flex:1}
+    .hub-row .t{display:block;font-size:14px;font-weight:700;color:#F2F2F2}
+    .hub-row .d{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5;overflow-wrap:break-word}
+    .hub-row .r{display:flex;align-items:center;gap:10px;flex-shrink:0}
+    .field-inline{width:100%;min-height:46px;padding:11px 12px;border-radius:12px;background:var(--soft);border:1px solid #444448;color:#fff;font-size:14px}
+    .field-inline::placeholder{color:#7E7E83}
+    .inline-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .profile-fields{padding:14px 16px;display:grid;gap:10px}
+    .profile-field{position:relative}
+    .profile-field .field-error{margin-top:5px}
+    .toast-banner{margin:14px 20px 0;padding:12px 14px;border-radius:14px;background:rgba(52,199,89,.12);border:1px solid rgba(52,199,89,.22);color:#CFF3D8;font-size:13px;font-weight:600;display:none}
+    .toast-banner.show{display:block}
+    .reward-hero{background:linear-gradient(145deg,#3A3A3D,#5A3328);border:1px solid #4A4A4E;border-radius:18px;padding:18px;margin-bottom:18px}
+    .reward-hero .big{font-size:34px;font-weight:800;line-height:1.1}
+    .reward-hero .lbl{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#F2C1AE;margin-bottom:8px}
+    .reward-hero .sub{font-size:13px;color:#E2E2E4;margin-top:8px;line-height:1.5}
+    .tier-step{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #3D3D41}
+    .tier-step:last-child{border-bottom:none}
+    .tier-dot{width:34px;height:34px;border-radius:999px;background:#3A3A3E;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+    .tier-step.current .tier-dot{background:var(--coral);color:#fff}
+    .tier-step .t{font-size:14px;font-weight:800}
+    .tier-step .s{font-size:11px;color:var(--muted);margin-top:3px}
+    .option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .option{text-align:left;padding:13px 14px;border-radius:14px;background:var(--soft);border:1px solid #45454A;font-size:14px;font-weight:700;color:#F2F2F2;min-height:60px}
+    .option .sub{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:4px}
+    .option.active{border-color:var(--coral);background:var(--coral-soft);color:#fff}
+    .option.active .sub{color:#F2C1AE}
+    .slot-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+    .slot-row::-webkit-scrollbar{display:none}
+    .slot{flex:0 0 auto;min-height:44px;padding:10px 14px;border-radius:999px;background:var(--soft);border:1px solid #45454A;font-size:12px;font-weight:700;white-space:nowrap}
+    .slot.active{background:#fff;color:#1C1C1E;border-color:#fff}
+    .summary{margin-top:18px;border-radius:16px;background:var(--soft);border:1px solid #45454A;padding:16px}
+    .summary-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#D7D7DA;padding:5px 0}
+    .summary-row.total{font-size:20px;font-weight:800;color:#fff;border-top:1px solid #45454A;margin-top:8px;padding-top:12px}
+    .summary-row .pts{color:#F7C9B9;font-weight:800}
+    .section-divider{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+    .pay-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #3B3B3F}
+    .pay-row:last-child{border-bottom:none}
+    .pay-row .t{font-size:14px;font-weight:700}
+    .pay-row .s{font-size:12px;color:var(--muted);margin-top:4px}
+    @media(max-width:380px){
+      .px{padding-left:16px;padding-right:16px}.hero{padding-left:16px;padding-right:16px;min-height:400px}
+      .hero-top{left:16px;right:16px}.h-scroll{padding-left:16px;padding-right:16px}
+      .listing,.booking-card{margin-left:16px;margin-right:16px}.member-bar{padding:14px 16px;flex-wrap:wrap}
+      .form-grid-2{grid-template-columns:1fr;gap:0}.phone-grid{grid-template-columns:84px minmax(0,1fr);gap:10px}
+      .option-grid{grid-template-columns:1fr}.inline-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:340px){.phone-grid{grid-template-columns:1fr}.member-bar .status{width:100%;justify-content:space-between}}
+    @media(min-width:700px){
+      body{padding:16px 0}
+      .app{max-width:480px;min-height:calc(100dvh - 32px);border-radius:28px;box-shadow:0 20px 70px rgba(0,0,0,.45)}
+      .bottom-nav,.modal-backdrop{max-width:480px}
+      .modal-backdrop{left:50%;transform:translateX(-50%);border-radius:28px}
+      .bottom-nav{border-radius:0 0 28px 28px}
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <div id="splash" style="position:fixed;inset:0;z-index:200;background:#1C1C1E;display:flex;align-items:center;justify-content:center;transition:opacity .35s ease;">
+      <div class="brand center" aria-label="Trivo-M"><div class="brand-wordmark">TRIVO-M</div><div class="brand-underline"></div></div>
+    </div>
+    <!-- ================= HOME ================= -->
+    <main class="screen active" id="screen-home">
+      <div id="home-logged-out">
+        <div class="sticky-top top-safe px" style="padding-bottom:14px;">
+          <div class="top-row">
+            <div class="brand"><div class="brand-wordmark">TRIVO-M</div><div class="brand-underline"></div></div>
+            <button class="btn-text" onclick="openSignIn()" style="padding-right:0;">Sign In <span class="arrow">→</span></button>
+          </div>
+          <button class="search-pill" onclick="goTab('book')">
+            <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M16.2 16.2L20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>What space needs cleaning?</span>
+          </button>
+        </div>
+        <div class="onboard">
+          <div class="illus" aria-hidden="true">
+            <svg viewBox="0 0 320 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M40 214h240" stroke="#5A5A5E" stroke-width="2"/>
+              <path d="M78 214v-78l82-60 82 60v78" stroke="#9A9A9F" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M126 214v-50h68v50" stroke="#9A9A9F" stroke-width="2"/>
+              <path d="M108 152v-22h30v22M182 152v-22h30v22" stroke="#6E6E73" stroke-width="1.8"/>
+              <path d="M190 176h30v38h-30z" fill="rgba(232,108,58,.14)" stroke="#E86C3A" stroke-width="2"/>
+              <path d="M96 214c0-16 12-28 28-28h72c16 0 28 12 28 28" stroke="#E86C3A" stroke-width="2.2"/>
+              <path d="M242 60v18M233 69h18" stroke="#E86C3A" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M268 104v12M262 110h12" stroke="#E86C3A" stroke-width="2" stroke-linecap="round"/>
+              <path d="M62 92v10M57 97h10" stroke="#6E6E73" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M56 232h208" stroke="#444448" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h1>Spotless Spaces, Effortlessly</h1>
+          <p>Join for member rates, stay for the clean rewards.</p>
+          <div class="actions">
+            <button class="btn-primary" onclick="openJoin()">Join Trivo-M</button>
+            <button class="btn-text" onclick="openSignIn()">Sign In <span class="arrow">→</span></button>
+            <button class="quick-demo-btn" onclick="demoSignIn()">Continue as Demo Member</button>
+            <div id="bioHomeBar" class="bio-home hidden">
+              <p class="t">Welcome back</p>
+              <p class="s">Use your saved passkey or biometric unlock for instant access.</p>
+              <button class="mini-btn white" onclick="handleBiometricSignIn()">Sign In with Biometrics</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="home-logged-in" class="hidden">
+        <div class="hero">
+          <img class="hero-bg" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=80" alt="Sunlit spotless luxury living space" />
+          <div class="hero-overlay"></div>
+          <div class="hero-top">
+            <div class="brand"><div class="brand-wordmark">TRIVO-M</div><div class="brand-underline"></div></div>
+            <button class="search-pill" onclick="goTab('book')">
+              <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M16.2 16.2L20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>What space needs cleaning?</span>
+            </button>
+          </div>
+          <div class="hero-content">
+            <div class="eyebrow">Member offer</div>
+            <h2>Up to 2,500 Bonus Points on 2+ Room Deep Cleans</h2>
+            <button class="book-link" onclick="goTab('book')">Book Now <span class="arrow">→</span></button>
+          </div>
+        </div>
+        <button class="member-bar" onclick="openRewards()">
+          <span class="hello">Hello, <span id="homeMemberName">Alex Morgan</span></span>
+          <span class="status"><span id="homeCleanings">0</span> Cleanings • <span id="homePoints">500</span> Pts <span aria-hidden="true">›</span></span>
+        </button>
+
+        <section class="section">
+          <div class="section-head"><p class="section-kicker">Recommended for you</p></div>
+          <div class="h-scroll">
+            <article class="rec-card" onclick="openBooking('deep-clean')">
+              <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=1000&q=75" alt="Deep clean of a modern home" />
+              <div class="grad"></div>
+              <div class="card-content">
+                <div class="badge-lock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M7.5 10V8.5a4.5 4.5 0 019 0V10" stroke="currentColor" stroke-width="1.7"/><rect x="5.5" y="10" width="13" height="9.5" rx="2.5" stroke="currentColor" stroke-width="1.7"/></svg>Member Exclusive</div>
+                <h3>Earn 5,000 Bonus Points on Whole-Home Deep Cleans</h3>
+              </div>
+            </article>
+            <article class="rec-card" onclick="openBooking('recurring-care')">
+              <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1000&q=75" alt="Freshly cleaned interior" />
+              <div class="grad"></div>
+              <div class="card-content">
+                <div class="badge-lock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M7.5 10V8.5a4.5 4.5 0 019 0V10" stroke="currentColor" stroke-width="1.7"/><rect x="5.5" y="10" width="13" height="9.5" rx="2.5" stroke="currentColor" stroke-width="1.7"/></svg>Member Exclusive</div>
+                <h3>1,000 Bonus Points per Visit on Weekly Recurring Care</h3>
+              </div>
+            </article>
+            <article class="rec-card" onclick="openBooking('move-out')">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=75" alt="Move-in move-out clean" />
+              <div class="grad"></div>
+              <div class="card-content"><h3>Move-In / Move-Out White-Glove Reset — 20% Off</h3></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" style="padding-bottom:12px;">
+          <div class="section-head"><p class="section-kicker">Services to explore</p></div>
+          <div class="h-scroll">
+            <article class="service-card" onclick="goTab('book')">
+              <div class="svc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 10.5L12 4l8 6.5V20H4v-9.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 20v-5h6v5" stroke="currentColor" stroke-width="1.7"/></svg></div>
+              <div><h3>Standard Home Clean</h3><p>Explore packages →</p></div>
+            </article>
+            <article class="service-card" onclick="goTab('book')">
+              <div class="svc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 10h14v10H5z" stroke="currentColor" stroke-width="1.7"/><path d="M9 10V6a3 3 0 016 0v4M5 14h14" stroke="currentColor" stroke-width="1.7"/></svg></div>
+              <div><h3>Deep Kitchen &amp; Bath</h3><p>Explore packages →</p></div>
+            </article>
+            <article class="service-card" onclick="goTab('book')">
+              <div class="svc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 9h16v10H4z" stroke="currentColor" stroke-width="1.7"/><path d="M9 9V5h6v4M8 13h8M8 16h5" stroke="currentColor" stroke-width="1.7"/></svg></div>
+              <div><h3>Office &amp; Studio Care</h3><p>Explore packages →</p></div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+    <!-- ================= BOOK / EXPLORE ================= -->
+    <main class="screen" id="screen-book">
+      <div class="sticky-top top-safe px" style="padding-bottom:14px;">
+        <div class="top-row">
+          <div class="brand"><div class="brand-wordmark">TRIVO-M</div><div class="brand-underline"></div></div>
+          <button class="btn-text" id="bookAuthBtn" onclick="openSignIn()" style="padding-right:0;">Sign In <span class="arrow">→</span></button>
+        </div>
+        <div class="search-pill">
+          <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M16.2 16.2L20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="spaceSearch" type="text" placeholder="What space needs cleaning?" aria-label="Search cleaning services" />
+          <button id="clearSearch" onclick="clearSearch()" aria-label="Clear search" style="display:none;width:32px;height:32px;min-width:32px;color:#CFCFD2;font-size:20px;">×</button>
+        </div>
+      </div>
+
+      <div id="bookExplore">
+        <section class="section" style="padding-top:20px;">
+          <div class="section-head"><p class="section-kicker">Featured packages</p></div>
+          <div class="h-scroll">
+            <article class="dest-card" onclick="openBooking('signature-reset')">
+              <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=75" alt="Signature home reset" />
+              <div class="grad"></div><div class="card-content"><h3>Signature Home Reset</h3><p>Explore packages →</p></div>
+            </article>
+            <article class="dest-card" onclick="openBooking('deep-sanitizing')">
+              <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=75" alt="Deep sanitizing clean" />
+              <div class="grad"></div><div class="card-content"><h3>Deep Sanitizing Clean</h3><p>Explore packages →</p></div>
+            </article>
+            <article class="dest-card" onclick="openBooking('post-event')">
+              <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=75" alt="Post-event refresh" />
+              <div class="grad"></div><div class="card-content"><h3>Post-Event Refresh</h3><p>Explore packages →</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head"><p class="section-kicker">Experience more with Trivo-M</p></div>
+          <div class="h-scroll">
+            <article class="wide-card" onclick="openBooking('botanical')">
+              <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=75" alt="Botanical eco clean" />
+              <div class="grad"></div><div class="card-content"><h3>Eco-Friendly Botanical Clean</h3><p>Earn 2,000 Pts on Green Visits.</p></div>
+            </article>
+            <article class="wide-card" onclick="openBooking('move-out')">
+              <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=75" alt="Move out clean" />
+              <div class="grad"></div><div class="card-content"><h3>White-Glove Move Reset</h3><p>20% off for members. Sparkle from day one.</p></div>
+            </article>
+            <article class="wide-card" onclick="openBooking('office')">
+              <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=75" alt="Commercial office care" />
+              <div class="grad"></div><div class="card-content"><h3>Office &amp; Studio Care</h3><p>Productive spaces, impeccably maintained.</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" style="padding-bottom:20px;">
+          <div class="section-head" style="display:block;">
+            <h2 class="section-title">Explore Our Tiers</h2>
+            <p class="section-sub">Tailored Cleaning Tiers for Every Space</p>
+          </div>
+          <div class="section-head"><p class="section-kicker">Signature</p></div>
+          <div class="h-scroll">
+            <article class="tier-card" onclick="openBooking('standard-clean')">
+              <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=1000&q=75" alt="Standard clean" />
+              <div class="grad"></div><div class="card-content"><h3>Standard Clean</h3><p>Explore packages →</p></div>
+            </article>
+            <article class="tier-card" onclick="openBooking('deep-clean')">
+              <img src="https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=1000&q=75" alt="Deep clean" />
+              <div class="grad"></div><div class="card-content"><h3>Deep Clean</h3><p>Explore packages →</p></div>
+            </article>
+            <article class="tier-card" onclick="openBooking('same-day')">
+              <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=75" alt="Same day express" />
+              <div class="grad"></div><div class="card-content"><h3>Same-Day Express</h3><p>Explore packages →</p></div>
+            </article>
+          </div>
+          <div class="section-head" style="margin-top:20px;"><p class="section-kicker">Specialty</p></div>
+          <div class="h-scroll">
+            <article class="tier-card" onclick="openBooking('upholstery')">
+              <img src="https://images.unsplash.com/photo-1600166898405-da9535204843?auto=format&fit=crop&w=1000&q=75" alt="Upholstery and carpet" />
+              <div class="grad"></div><div class="card-content"><h3>Upholstery &amp; Carpet</h3><p>Explore packages →</p></div>
+            </article>
+            <article class="tier-card" onclick="openBooking('windows')">
+              <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=1000&q=75" alt="Window and exterior" />
+              <div class="grad"></div><div class="card-content"><h3>Window &amp; Exterior</h3><p>Explore packages →</p></div>
+            </article>
+            <article class="tier-card" onclick="openBooking('office')">
+              <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=75" alt="Commercial office" />
+              <div class="grad"></div><div class="card-content"><h3>Commercial Office</h3><p>Explore packages →</p></div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <div id="bookResults" class="hidden">
+        <div style="padding:8px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <p id="resultsMeta" style="margin:0;color:#D7D7DA;font-size:14px;font-weight:600;">0 services</p>
+          <button class="btn-text" onclick="clearSearch()" style="padding-right:0;">Clear search</button>
+        </div>
+        <div class="filter-row">
+          <button class="chip active" data-filter="all" onclick="setFilter('all',this)">All</button>
+          <button class="chip" data-filter="Home" onclick="setFilter('Home',this)">Home</button>
+          <button class="chip" data-filter="Deep" onclick="setFilter('Deep',this)">Deep</button>
+          <button class="chip" data-filter="Specialty" onclick="setFilter('Specialty',this)">Specialty</button>
+          <button class="chip" data-filter="Commercial" onclick="setFilter('Commercial',this)">Commercial</button>
+        </div>
+        <div id="listingList"></div>
+      </div>
+    </main>
+
+    <!-- ================= BOOKINGS ================= -->
+    <main class="screen" id="screen-bookings">
+      <div class="sticky-top top-safe px" style="padding-bottom:14px;">
+        <div class="top-row">
+          <div class="brand"><div class="brand-wordmark">TRIVO-M</div><div class="brand-underline"></div></div>
+          <button class="btn-text" id="bookingsAuthBtn" onclick="openSignIn()" style="padding-right:0;">Sign In <span class="arrow">→</span></button>
+          <button class="btn-text hidden" id="chatsTopBtn" onclick="openChat()" style="padding-right:0;">Chats <span class="arrow">→</span></button>
+        </div>
+      </div>
+
+      <div id="bookings-logged-out">
+        <div class="onboard">
+          <div class="illus" aria-hidden="true">
+            <svg viewBox="0 0 320 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M62 214h196" stroke="#4A4A4E" stroke-width="1.6"/>
+              <path d="M108 110h104a10 10 0 0110 10v92H98v-92a10 10 0 0110-10z" stroke="#9A9A9F" stroke-width="2.2"/>
+              <path d="M94 124h132" stroke="#6E6E73" stroke-width="2"/>
+              <path d="M126 110v-18a14 14 0 0128 0v18" stroke="#E86C3A" stroke-width="2.2"/>
+              <rect x="112" y="146" width="42" height="46" rx="6" stroke="#8E8E93" stroke-width="2"/>
+              <path d="M118 158h30M118 168h30M118 178h18" stroke="#6E6E73" stroke-width="1.8"/>
+              <path d="M182 142c0-6 5-11 11-11h13c6 0 11 5 11 11v18c0 6-5 11-11 11h-6l-10 9v-9h-7c-6 0-11-5-11-11v-18z" stroke="#E86C3A" stroke-width="2.2"/>
+              <path d="M178 188l-8 26M208 188l8 26" stroke="#E86C3A" stroke-width="2"/>
+              <path d="M220 100l10-10M238 112h14" stroke="#6E6E73" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h1>Have a Sparkling Space</h1>
+          <p>Join now to manage cleanings, unlock Smart Lock Entry, custom checklists and more.</p>
+          <div class="actions">
+            <button class="btn-primary" onclick="openJoin()">Join Trivo-M</button>
+            <button class="btn-text" onclick="openSignIn()">Sign In <span class="arrow">→</span></button>
+            <button class="secondary-link" onclick="openFindBooking()"><span>Find Existing Booking</span><span class="arrow">→</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="bookings-logged-in" class="hidden">
+        <div class="page-intro px" style="padding-top:8px;">
+          <h1>Cleanings</h1>
+          <p>Your active and upcoming visits, all in one place.</p>
+        </div>
+        <div id="bookingList"></div>
+        <div id="bookingEmpty" class="wish-empty">
+          <h3>No cleanings scheduled yet</h3>
+          <p>Your next spotless space is just a few taps away.</p>
+          <div style="max-width:280px;margin:18px auto 0;"><button class="btn-primary" onclick="goTab('book')">Explore packages</button></div>
+        </div>
+      </div>
+
+      <div id="bookings-chat" class="hidden">
+        <div class="back-row">
+          <button class="back-btn" onclick="closeChat()" aria-label="Back">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <h2 class="page-h">Chats</h2>
+        </div>
+        <div id="chatEmpty" class="chat-wrap">
+          <svg width="120" height="100" viewBox="0 0 120 100" fill="none" aria-hidden="true">
+            <path d="M26 28h40a10 10 0 0110 10v14a10 10 0 01-10 10H44l-10 10V62a10 10 0 01-8-10V38a10 10 0 0110-10z" stroke="#E86C3A" stroke-width="2.6"/>
+            <path d="M54 18h40a10 10 0 0110 10v14a10 10 0 01-10 10H76l-8 8v-8H54a10 10 0 01-10-10V28a10 10 0 0110-10z" stroke="#E86C3A" stroke-width="2.6"/>
+          </svg>
+          <h2>No Existing Chats</h2>
+          <p>To start a new conversation or coordinate entry instructions, tap Chat With Specialist on the Bookings tab.</p>
+        </div>
+        <div id="chatThread" class="hidden">
+          <div class="chat-sub"><span class="pill coral" id="chatSpecialistPill">Specialist</span><span id="chatBookingRef">Booking</span></div>
+          <div id="chatMessages"></div>
+          <div class="chat-compose">
+            <input id="chatInput" type="text" placeholder="Message your specialist…" aria-label="Chat message" />
+            <button onclick="sendChatMessage()" aria-label="Send message"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 12l16-8-6 16-3-6-7-2z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- ================= SAVED ================= -->
+    <main class="screen" id="screen-saved">
+      <div class="sticky-top top-safe px" style="padding-bottom:14px;">
+        <div class="top-row">
+          <div class="brand"><div class="brand-wordmark">TRIVO-M</div><div class="brand-underline"></div></div>
+          <button class="btn-text" id="savedAuthBtn" onclick="openSignIn()" style="padding-right:0;">Sign In <span class="arrow">→</span></button>
+        </div>
+      </div>
+      <div id="saved-logged-out">
+        <div class="onboard">
+          <div class="illus" aria-hidden="true">
+            <svg viewBox="0 0 320 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="238" cy="72" r="20" stroke="#E86C3A" stroke-width="2.2"/>
+              <path d="M238 44v-10M238 110v-10M210 72h-10M276 72h-10M218 52l-8-8M266 100l-8-8" stroke="#E86C3A" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M40 214h240" stroke="#4A4A4E" stroke-width="1.6"/>
+              <path d="M66 214l14-96h160l14 96" stroke="#9A9A9F" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M92 118v-24h124v24" stroke="#8E8E93" stroke-width="2"/>
+              <path d="M108 166h34a8 8 0 018 8v40h-50v-40a8 8 0 018-8z" fill="rgba(232,108,58,.16)" stroke="#E86C3A" stroke-width="2.2"/>
+              <path d="M182 174h38l-6 40h-32z" stroke="#9A9A9F" stroke-width="2"/>
+              <path d="M186 162c0-10 8-18 18-18h8c10 0 18 8 18 18v12h-44v-12z" stroke="#E86C3A" stroke-width="2"/>
+              <path d="M94 206c0-12 8-20 20-20h18" stroke="#6E6E73" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <h1>Curated Cleanliness</h1>
+          <p>Save your favorite cleaning packages and specialists.</p>
+          <div class="actions">
+            <button class="btn-primary" onclick="openJoin()">Join Trivo-M</button>
+            <button class="btn-text" onclick="openSignIn()">Sign In <span class="arrow">→</span></button>
+          </div>
+        </div>
+      </div>
+      <div id="saved-logged-in" class="hidden">
+        <div class="page-intro px" style="padding-top:8px;">
+          <h1>Saved</h1>
+          <p>Packages you love, ready when you are.</p>
+        </div>
+        <div id="savedItems"></div>
+        <div id="savedEmpty" class="wish-empty">
+          <h3>Nothing saved yet</h3>
+          <p>Tap the heart on any package to keep it here.</p>
+          <div style="max-width:280px;margin:18px auto 0;"><button class="btn-primary" onclick="goTab('book')">Explore packages</button></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= ACCOUNT ================= -->
+    <main class="screen" id="screen-account">
+      <div class="sticky-top top-safe px" style="padding-bottom:14px;">
+        <div class="top-row">
+          <div class="brand"><div class="brand-wordmark">TRIVO-M</div><div class="brand-underline"></div></div>
+          <button class="btn-text" id="accountAuthBtn" onclick="openSignIn()" style="padding-right:0;">Sign In <span class="arrow">→</span></button>
+        </div>
+      </div>
+      <div id="account-logged-out">
+        <div class="onboard">
+          <div class="illus" aria-hidden="true">
+            <svg viewBox="0 0 320 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M44 216h232" stroke="#4A4A4E" stroke-width="1.6"/>
+              <path d="M74 216v-56a12 12 0 0112-12h58v68" stroke="#9A9A9F" stroke-width="2.2"/>
+              <path d="M144 148h70a12 12 0 0112 12v56" stroke="#8E8E93" stroke-width="2.2"/>
+              <path d="M86 168h42" stroke="#6E6E73" stroke-width="2"/>
+              <path d="M196 164l28-8 8 28-28 8z" stroke="#E86C3A" stroke-width="2.2"/>
+              <path d="M204 192l8 24" stroke="#E86C3A" stroke-width="2"/>
+              <path d="M220 128c0-14 10-24 24-24h18c14 0 24 10 24 24v88" stroke="#9A9A9F" stroke-width="2.2"/>
+              <path d="M232 126c10 8 22 8 32 0" stroke="#E86C3A" stroke-width="2.2"/>
+              <path d="M232 154c10 8 22 8 32 0M232 182c10 8 22 8 32 0" stroke="#6E6E73" stroke-width="2"/>
+              <circle cx="112" cy="124" r="12" stroke="#8E8E93" stroke-width="2"/>
+              <path d="M88 148c2-14 10-22 24-22s22 8 24 22" stroke="#8E8E93" stroke-width="2"/>
+            </svg>
+          </div>
+          <h1>Instant Gratification</h1>
+          <p>Book faster with saved home profiles, spend less with member rates.</p>
+          <div class="actions">
+            <button class="btn-primary" onclick="openJoin()">Join Trivo-M</button>
+            <button class="btn-text" onclick="openSignIn()">Sign In <span class="arrow">→</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="account-logged-in" class="hidden">
+        <div class="hub-wrap">
+          <div class="member-card">
+            <div class="member-card-top">
+              <div style="min-width:0;flex:1;">
+                <div class="tier" id="accountTierLabel">Member</div>
+                <h2 class="name" id="accountName">Alex Morgan</h2>
+                <div class="num">Member ID <span id="memberNumberText">TM-849201</span> <button class="copy-btn" onclick="copyMemberId()">Copy</button></div>
+              </div>
+              <div class="progress-ring" id="cleaningsRing" style="--pct:0"><span id="cleaningsRingText">0</span></div>
+            </div>
+            <div class="member-stats">
+              <div class="stat"><span class="k">Points</span><span class="v" id="accountPoints">500</span><span class="s">Available to use</span></div>
+              <div class="stat"><span class="k">Cleanings</span><span class="v" id="accountCleanings">0</span><span class="s">Booked with Trivo-M</span></div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:16px;position:relative;flex-wrap:wrap;">
+              <button class="mini-btn white" onclick="openRewards()">Rewards &amp; tiers</button>
+              <button class="mini-btn" onclick="goTab('saved')">Saved packages</button>
+            </div>
+          </div>
+          <div id="saveBanner" class="toast-banner">Saved</div>
+
+          <div class="hub-section">
+            <div class="hub-section-head"><div><h3>Personal information</h3><p>Edit a field and it saves instantly.</p></div><span class="pill ok" id="emailVerifiedPill">Verified</span></div>
+            <div class="profile-fields">
+              <div class="inline-grid">
+                <div class="profile-field"><input class="field-inline" id="profileFirstName" placeholder="First name" autocomplete="given-name" onchange="saveProfileField('firstName',this)" /><div class="field-error" id="err-profileFirstName"></div></div>
+                <div class="profile-field"><input class="field-inline" id="profileLastName" placeholder="Last name" autocomplete="family-name" onchange="saveProfileField('lastName',this)" /><div class="field-error" id="err-profileLastName"></div></div>
+              </div>
+              <div class="profile-field"><input class="field-inline" id="profileEmail" type="email" placeholder="Email address" autocomplete="email" onchange="saveProfileField('email',this)" /><div class="field-error" id="err-profileEmail"></div></div>
+              <div class="profile-field"><input class="field-inline" id="profilePhone" type="tel" placeholder="Mobile phone" autocomplete="tel" onchange="saveProfileField('phone',this)" /><div class="field-error" id="err-profilePhone"></div></div>
+              <div class="profile-field"><input class="field-inline" id="profileAddress" placeholder="Primary service address" autocomplete="street-address" onchange="saveProfileField('address',this)" /><div class="field-error" id="err-profileAddress"></div></div>
+              <div class="profile-field"><input class="field-inline" id="profileZip" placeholder="Zip / Postal code" autocomplete="postal-code" onchange="saveProfileField('zip',this)" /><div class="field-error" id="err-profileZip"></div></div>
+            </div>
+          </div>
+
+          <div class="hub-section">
+            <div class="hub-section-head"><div><h3>Saved cleaning preferences</h3><p>Applied automatically to future bookings.</p></div></div>
+            <div class="hub-row">
+              <div class="l"><span class="t">Entry method</span><span class="d">How your specialist gets in</span></div>
+              <div class="r"><select class="field-inline" id="prefEntry" style="width:auto;min-width:150px;" onchange="savePreference('entry',this.value)"><option>Smart Lock PIN</option><option>Doorman / Concierge</option><option>I'll Be Home</option></select></div>
+            </div>
+            <div class="hub-row">
+              <div class="l"><span class="t">Product preference</span><span class="d">Cleaning products we bring</span></div>
+              <div class="r"><select class="field-inline" id="prefProducts" style="width:auto;min-width:160px;" onchange="savePreference('products',this.value)"><option>Standard Hospital-Grade</option><option>100% Eco-Botanical</option><option>Fragrance-Free</option></select></div>
+            </div>
+            <div class="hub-row">
+              <div class="l"><span class="t">Pet notes</span><span class="d">Let us know who's home</span></div>
+              <div class="r"><select class="field-inline" id="prefPets" style="width:auto;min-width:130px;" onchange="savePreference('pets',this.value)"><option>No pets</option><option>Dog on premises</option><option>Cat on premises</option><option>Dog &amp; cat on premises</option></select></div>
+            </div>
+            <div class="hub-row" style="display:block;">
+              <div class="l"><span class="t">Focus areas</span><span class="d">Rooms or tasks to prioritize</span></div>
+              <input class="field-inline mt-8" id="prefFocus" placeholder="e.g. Kitchen, baseboards, inside windows" onchange="savePreference('focusAreas',this.value)" />
+            </div>
+          </div>
+
+          <div class="hub-section">
+            <div class="hub-section-head"><div><h3>Security &amp; app settings</h3><p>Protect your account and devices.</p></div></div>
+            <div class="hub-row"><div class="l"><span class="t">Password</span><span class="d" id="passwordMeta">Last updated recently</span></div><div class="r"><button class="mini-btn" onclick="openPasswordModal()">Change</button></div></div>
+            <div class="hub-row"><div class="l"><span class="t">Biometric sign-in</span><span class="d">Face ID / Fingerprint / Passkey</span></div><div class="r"><button class="toggle" id="prefBio" role="switch" aria-checked="false" onclick="togglePref('biometrics',this)"></button></div></div>
+            <div class="hub-row"><div class="l"><span class="t">Active devices</span><span class="d" id="deviceMeta">This device • Active now</span></div><div class="r"><span class="pill ok">Active</span></div></div>
+            <div class="hub-row"><div class="l"><span class="t">Data Privacy Center</span><span class="d">How we handle your home and data</span></div><div class="r"><button class="mini-btn" onclick="openPrivacyModal()">View</button></div></div>
+          </div>
+
+          <div class="hub-section">
+            <div class="hub-section-head"><div><h3>Payment methods</h3><p>For faster one-tap booking.</p></div></div>
+            <div id="paymentList" style="padding:0 16px;"></div>
+            <div class="profile-fields">
+              <div class="inline-grid">
+                <input class="field-inline" id="cardName" placeholder="Name on card" autocomplete="cc-name" />
+                <input class="field-inline" id="cardNumber" placeholder="Card number" inputmode="numeric" autocomplete="cc-number" />
+              </div>
+              <div><button class="mini-btn white" onclick="addPaymentMethod()">Add card</button></div>
+            </div>
+          </div>
+
+          <div class="hub-section">
+            <div class="hub-section-head"><div><h3>Notifications</h3><p>Control what you hear from Trivo-M.</p></div></div>
+            <div class="hub-row"><div class="l"><span class="t">Cleaning updates</span><span class="d">Confirmations and arrival windows</span></div><div class="r"><button class="toggle" id="prefCleaningAlerts" role="switch" aria-checked="true" onclick="togglePref('cleaningAlerts',this)"></button></div></div>
+            <div class="hub-row"><div class="l"><span class="t">Points activity</span><span class="d">Earnings and tier updates</span></div><div class="r"><button class="toggle" id="prefPointsAlerts" role="switch" aria-checked="true" onclick="togglePref('pointsAlerts',this)"></button></div></div>
+            <div class="hub-row"><div class="l"><span class="t">Promotional offers</span><span class="d">Member deals and new services</span></div><div class="r"><button class="toggle" id="prefPromoAlerts" role="switch" aria-checked="false" onclick="togglePref('promoAlerts',this)"></button></div></div>
+          </div>
+
+          <div style="margin-top:22px;max-width:340px;padding-bottom:10px;">
+            <button class="btn-primary" onclick="signOut()">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= BOTTOM NAV ================= -->
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button class="nav-item active" data-tab="home" onclick="goTab('home')"><span class="nav-indicator"></span><svg viewBox="0 0 24 24" fill="none"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-4.5v-5h-5v5H5a1 1 0 01-1-1v-9.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Home</span></button>
+      <button class="nav-item" data-tab="book" onclick="goTab('book')"><span class="nav-indicator"></span><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M16.2 16.2L20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Book</span></button>
+      <button class="nav-item" data-tab="bookings" onclick="goTab('bookings')"><span class="nav-indicator"></span><svg viewBox="0 0 24 24" fill="none"><path d="M8 7V5m8 2V5M4 10h16M7 7h10a2 2 0 012 2v9a2 2 0 01-2 2H7a2 2 0 01-2-2V9a2 2 0 012-2z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Bookings</span></button>
+      <button class="nav-item" data-tab="saved" onclick="goTab('saved')"><span class="nav-indicator"></span><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.4A4 4 0 0119 10c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.7"/></svg><span>Saved</span></button>
+      <button class="nav-item" data-tab="account" onclick="goTab('account')"><span class="nav-indicator"></span><svg viewBox="0 0 24 24" fill="none"><path d="M12 12a3.5 3.5 0 100-7 3.5 3.5 0 000 7z" stroke="currentColor" stroke-width="1.7"/><path d="M5 19.5c0-3.2 3.1-5.5 7-5.5s7 2.3 7 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Account</span></button>
+    </nav>
+    <!-- ================= SIGN IN ================= -->
+    <div class="modal-backdrop" id="signInModal" onclick="backdropClose(event,'signInModal')">
+      <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="Sign in to Trivo-M">
+        <div class="sheet-handle"></div>
+        <div class="modal-head">
+          <div><h2>Sign In</h2><p>Access your Trivo-M member account and rewards.</p></div>
+          <button class="close-x" onclick="closeModal('signInModal')" aria-label="Close">×</button>
+        </div>
+        <div id="signInMain">
+          <div id="bioQuickWrap" class="quick-demo hidden" style="margin-bottom:18px;">
+            <p class="t">Biometric sign-in available</p>
+            <p class="s">Use your saved passkey or biometric unlock for this device.</p>
+            <button class="mini-btn white" onclick="handleBiometricSignIn()">Sign In with Biometrics</button>
+          </div>
+          <div class="field">
+            <label for="signInEmail">Email or Member Number</label>
+            <div class="input-wrap" id="wrap-signInEmail"><input id="signInEmail" type="text" autocomplete="username" placeholder="Email or TM-849201" /></div>
+            <div class="field-error" id="err-signInEmail"></div>
+            <div class="field-hint" id="hint-signInEmail">Looks good</div>
+          </div>
+          <div class="field">
+            <label for="signInPassword">Password</label>
+            <div class="input-wrap" id="wrap-signInPassword">
+              <input id="signInPassword" type="password" autocomplete="current-password" placeholder="Enter password" />
+              <button class="input-affix" type="button" onclick="togglePassword('signInPassword',this)" aria-label="Show password">Show</button>
+            </div>
+            <div class="field-error" id="err-signInPassword"></div>
+            <div class="field-error" id="capsWarn">Caps Lock appears to be on.</div>
+          </div>
+          <div class="row-between">
+            <span class="lbl">Enable Biometrics</span>
+            <button class="toggle" id="bioToggleSignIn" role="switch" aria-checked="false" onclick="toggleSwitch(this);persistBiometricPref(this)"></button>
+          </div>
+          <div id="signInError" class="field-error">Please enter your email/member number and password.</div>
+          <div style="margin-top:18px;display:grid;gap:10px;">
+            <button class="btn-primary" id="signInSubmit" onclick="handleSignIn()">Sign In</button>
+            <button class="mini-btn" onclick="quickFillDemo()">Quick-fill demo credentials</button>
+          </div>
+          <div class="help-list">
+            <button class="help-row" onclick="showRecovery()"><div><div class="t">Need Help Signing In?</div></div><div class="chev">›</div></button>
+            <button class="help-row" onclick="closeModal('signInModal');openJoin();"><div><div class="t">Join Trivo-M</div><div class="s">Enjoy member rates &amp; priority booking, all the time.</div></div><div class="chev">›</div></button>
+            <button class="help-row" style="border-bottom:none;" onclick="openPrivacyModal()"><div><div class="t">Data Privacy Center</div></div><div class="chev">›</div></button>
+          </div>
+        </div>
+        <div id="recoveryFlow" class="hidden">
+          <p style="margin:0 0 16px;color:#D5D5D8;font-size:14px;line-height:1.6;">Reset your password with a verification code sent to your email or phone.</p>
+          <div class="field">
+            <label for="recoveryEmail">Email or phone number</label>
+            <div class="input-wrap"><input id="recoveryEmail" type="text" placeholder="Enter email or phone" /></div>
+          </div>
+          <div id="recoveryStep2" class="hidden">
+            <div class="field">
+              <label for="recoveryCode">Verification code</label>
+              <div class="input-wrap"><input id="recoveryCode" type="text" inputmode="numeric" placeholder="6-digit code" /></div>
+            </div>
+            <div class="field">
+              <label for="recoveryNewPass">New password</label>
+              <div class="input-wrap"><input id="recoveryNewPass" type="password" placeholder="New password (8+ characters)" /></div>
+            </div>
+          </div>
+          <div id="recoveryError" class="field-error">Please complete the required field.</div>
+          <div style="display:grid;gap:10px;margin-top:18px;">
+            <button class="btn-primary" id="recoveryActionBtn" onclick="handleRecovery()">Send verification code</button>
+            <button class="mini-btn" onclick="hideRecovery()">Back to Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= JOIN ================= -->
+    <div class="modal-backdrop" id="joinModal" onclick="backdropClose(event,'joinModal')">
+      <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="Join Trivo-M">
+        <div class="sheet-handle"></div>
+        <div class="modal-head">
+          <div><h2>Join Trivo-M</h2><p>All fields required unless otherwise noted.</p></div>
+          <button class="close-x" onclick="closeModal('joinModal')" aria-label="Close">×</button>
+        </div>
+        <div class="form-grid-2">
+          <div class="field"><label for="firstName">First Name</label><div class="input-wrap" id="wrap-firstName"><input id="firstName" autocomplete="given-name" placeholder="First name" /></div><div class="field-error" id="err-firstName"></div></div>
+          <div class="field"><label for="lastName">Last Name</label><div class="input-wrap" id="wrap-lastName"><input id="lastName" autocomplete="family-name" placeholder="Last name" /></div><div class="field-error" id="err-lastName"></div></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="country">Country/Region</label>
+            <div class="input-wrap"><select id="country"><option value="USA" selected>USA</option><option value="Canada">Canada</option><option value="United Kingdom">United Kingdom</option><option value="United Arab Emirates">United Arab Emirates</option><option value="France">France</option><option value="Uganda">Uganda</option></select></div>
+          </div>
+          <div class="field"><label for="zip">Zip/Postal Code</label><div class="input-wrap" id="wrap-zip"><input id="zip" autocomplete="postal-code" placeholder="Zip/Postal code" /></div><div class="field-error" id="err-zip"></div></div>
+        </div>
+        <div class="field">
+          <span class="label">Mobile Phone</span>
+          <div class="phone-grid">
+            <div class="input-wrap"><select id="phoneCode" aria-label="Country code"><option value="+1" selected>+1</option><option value="+44">+44</option><option value="+33">+33</option><option value="+971">+971</option><option value="+256">+256</option></select></div>
+            <div class="input-wrap" id="wrap-phone"><input id="phone" type="tel" autocomplete="tel" placeholder="Phone number" /></div>
+          </div>
+          <div class="field-error" id="err-phone"></div>
+        </div>
+        <div class="field"><label for="joinEmail">Email Address</label><div class="input-wrap" id="wrap-joinEmail"><input id="joinEmail" type="email" autocomplete="email" placeholder="Email address" /></div><div class="field-error" id="err-joinEmail"></div></div>
+        <div class="field">
+          <label for="joinPassword">Password</label>
+          <div class="input-wrap" id="wrap-joinPassword"><input id="joinPassword" type="password" autocomplete="new-password" placeholder="Create password" oninput="updatePasswordStrength()" /><button class="input-affix" type="button" onclick="togglePassword('joinPassword',this)">Show</button></div>
+          <div class="strength" aria-hidden="true"><span id="pwBar1"></span><span id="pwBar2"></span><span id="pwBar3"></span></div>
+          <div class="pw-check" id="pwChecklist"><div id="pwLen">• 8+ characters</div><div id="pwMix">• Upper/lowercase &amp; number</div><div id="pwSym">• Symbol or longer passphrase</div></div>
+          <div class="field-error" id="err-joinPassword"></div>
+        </div>
+        <div class="field"><label for="confirmPassword">Confirm Password</label><div class="input-wrap" id="wrap-confirmPassword"><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Confirm password" /></div><div class="field-error" id="err-confirmPassword"></div></div>
+        <div class="row-between"><span class="lbl">Enable Biometrics</span><button class="toggle" id="bioToggleJoin" role="switch" aria-checked="false" onclick="toggleSwitch(this)"></button></div>
+        <label class="check-row" style="cursor:pointer;">
+          <span class="checkbox" id="marketingCheck" role="checkbox" aria-checked="false" tabindex="0" onclick="toggleCheck(this)" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();toggleCheck(this);}"></span>
+          <p>Yes, I'd like to receive emails about Trivo-M offers, news, and member updates.</p>
+        </label>
+        <div id="joinError" class="field-error">Please complete all required fields.</div>
+        <div style="margin-top:18px;"><button class="btn-primary" id="joinSubmit" onclick="handleJoin()">Join</button></div>
+        <div style="margin-top:10px;text-align:center;"><button class="btn-text" onclick="closeModal('joinModal');openSignIn();">Already a member? Sign In <span class="arrow">→</span></button></div>
+      </div>
+    </div>
+    <!-- ================= BOOKING DRAWER ================= -->
+    <div class="modal-backdrop" id="bookingModal" onclick="backdropClose(event,'bookingModal')">
+      <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="Book a cleaning">
+        <div class="sheet-handle"></div>
+        <div class="modal-head">
+          <div><h2 id="bookingTitle">Book your clean</h2><p id="bookingSubtitle">Choose the details that fit your space.</p></div>
+          <button class="close-x" onclick="closeModal('bookingModal')" aria-label="Close">×</button>
+        </div>
+        <div class="section-divider">Property size</div>
+        <div class="option-grid" id="sizeOptions">
+          <button class="option" data-size="Studio" onclick="selectOption(this,'size')">Studio<span class="sub">Compact &amp; efficient</span></button>
+          <button class="option active" data-size="1–2 Bed" onclick="selectOption(this,'size')">1–2 Bed<span class="sub">Our most booked</span></button>
+          <button class="option" data-size="3–4 Bed" onclick="selectOption(this,'size')">3–4 Bed<span class="sub">Room for the whole home</span></button>
+          <button class="option" data-size="5+ Bed / Commercial" onclick="selectOption(this,'size')">5+ Bed / Commercial<span class="sub">Large spaces</span></button>
+        </div>
+        <div class="section-divider">Add-ons</div>
+        <div class="option-grid" id="addonOptions">
+          <button class="option" data-addon="Inside Fridge" onclick="selectOption(this,'addon')">Inside Fridge<span class="sub">+$25 · +150 pts</span></button>
+          <button class="option" data-addon="Inside Oven" onclick="selectOption(this,'addon')">Inside Oven<span class="sub">+$30 · +200 pts</span></button>
+          <button class="option" data-addon="Laundry Fold" onclick="selectOption(this,'addon')">Laundry Fold<span class="sub">+$20 · +120 pts</span></button>
+        </div>
+        <div class="section-divider">Date &amp; arrival window</div>
+        <div class="field">
+          <label for="bookingDate">Preferred date</label>
+          <div class="input-wrap"><input id="bookingDate" type="date" /></div>
+        </div>
+        <div class="slot-row" id="slotOptions">
+          <button class="slot" data-slot="08:00 – 10:00" onclick="selectOption(this,'slot')">08:00 – 10:00</button>
+          <button class="slot active" data-slot="10:00 – 12:00" onclick="selectOption(this,'slot')">10:00 – 12:00</button>
+          <button class="slot" data-slot="12:00 – 14:00" onclick="selectOption(this,'slot')">12:00 – 14:00</button>
+          <button class="slot" data-slot="14:00 – 16:00" onclick="selectOption(this,'slot')">14:00 – 16:00</button>
+          <button class="slot" data-slot="16:00 – 18:00" onclick="selectOption(this,'slot')">16:00 – 18:00</button>
+        </div>
+        <div class="section-divider">Service address</div>
+        <div class="field">
+          <label for="bookingAddress">Where should we come?</label>
+          <div class="input-wrap" id="wrap-bookingAddress"><input id="bookingAddress" placeholder="Street address, apartment, city" /></div>
+          <div class="field-error" id="err-bookingAddress"></div>
+        </div>
+        <div class="summary">
+          <div class="summary-row"><span>Base package</span><span id="summaryBase">$129</span></div>
+          <div class="summary-row"><span>Size &amp; add-ons</span><span id="summaryAddons">$0</span></div>
+          <div class="summary-row"><span>Member points to earn</span><span class="pts" id="summaryPoints">+500 pts</span></div>
+          <div class="summary-row total"><span>Estimated total</span><span id="summaryTotal">$129</span></div>
+        </div>
+        <div id="bookingError" class="field-error">Please add a service address and a date.</div>
+        <div style="margin-top:18px;"><button class="btn-primary" id="confirmBookingBtn" onclick="confirmBooking()">Confirm Booking</button></div>
+        <p style="font-size:11px;line-height:1.6;color:var(--muted);text-align:center;margin:12px 0 0;">You'll earn Trivo-M Points when your cleaning is confirmed. Payment is collected after service.</p>
+      </div>
+    </div>
+
+    <!-- ================= REWARDS ================= -->
+    <div class="modal-backdrop" id="rewardsModal" onclick="backdropClose(event,'rewardsModal')">
+      <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="Rewards and tiers">
+        <div class="sheet-handle"></div>
+        <div class="modal-head"><div><h2>Rewards &amp; Tiers</h2><p>Every clean brings you closer to more.</p></div><button class="close-x" onclick="closeModal('rewardsModal')" aria-label="Close">×</button></div>
+        <div class="reward-hero">
+          <div class="lbl">Points balance</div>
+          <div class="big" id="rewardPoints">500 pts</div>
+          <div class="sub" id="rewardCleanings">0 cleanings booked · Member tier</div>
+        </div>
+        <div class="hub-row" style="border-radius:14px 14px 0 0;"><div class="l"><span class="t">Current tier</span><span class="d">Progress resets each membership year</span></div><div class="r"><span class="pill coral" id="rewardTier">Member</span></div></div>
+        <div id="tierSteps" style="background:var(--elev);border:1px solid var(--line);border-top:none;border-radius:0 0 14px 14px;padding:4px 16px;"></div>
+        <div class="section-divider">Ways to earn</div>
+        <div class="hub-section" style="margin-top:0;">
+          <div class="hub-row"><div class="l"><span class="t">Book a recurring plan</span><span class="d">1,000 bonus points per visit</span></div><div class="r"><span class="pill coral">+1,000</span></div></div>
+          <div class="hub-row"><div class="l"><span class="t">Green visit</span><span class="d">Choose 100% Eco-Botanical products</span></div><div class="r"><span class="pill coral">+2,000</span></div></div>
+          <div class="hub-row"><div class="l"><span class="t">Whole-home deep clean</span><span class="d">Member-exclusive offer</span></div><div class="r"><span class="pill coral">+5,000</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PASSWORD ================= -->
+    <div class="modal-backdrop" id="passwordModal" onclick="backdropClose(event,'passwordModal')">
+      <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="Change password">
+        <div class="sheet-handle"></div>
+        <div class="modal-head"><div><h2>Change Password</h2><p>Use at least 8 characters for your new password.</p></div><button class="close-x" onclick="closeModal('passwordModal')" aria-label="Close">×</button></div>
+        <div class="field"><label for="currentPass">Current password</label><div class="input-wrap"><input id="currentPass" type="password" placeholder="Current password" /></div></div>
+        <div class="field"><label for="newPass">New password</label><div class="input-wrap"><input id="newPass" type="password" placeholder="New password" /></div></div>
+        <div class="field"><label for="confirmNewPass">Confirm new password</label><div class="input-wrap"><input id="confirmNewPass" type="password" placeholder="Confirm new password" /></div></div>
+        <div id="passwordModalError" class="field-error">Please check your passwords and try again.</div>
+        <div style="margin-top:16px;"><button class="btn-primary" onclick="submitPasswordChange()">Update Password</button></div>
+      </div>
+    </div>
+
+    <!-- ================= PRIVACY ================= -->
+    <div class="modal-backdrop" id="privacyModal" onclick="backdropClose(event,'privacyModal')">
+      <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="Data Privacy Center">
+        <div class="sheet-handle"></div>
+        <div class="modal-head"><div><h2>Data Privacy Center</h2><p>You control the details we use to make your clean seamless.</p></div><button class="close-x" onclick="closeModal('privacyModal')" aria-label="Close">×</button></div>
+        <div class="hub-section" style="margin-top:0;">
+          <div class="hub-row"><div class="l"><span class="t">Home profile</span><span class="d">Address, entry method and focus areas are only shared with your assigned specialist.</span></div></div>
+          <div class="hub-row"><div class="l"><span class="t">Smart Lock access</span><span class="d">Temporary codes expire automatically after your arrival window.</span></div></div>
+          <div class="hub-row"><div class="l"><span class="t">Messages</span><span class="d">Chats are retained so you can reference entry notes for future visits.</span></div></div>
+          <div class="hub-row"><div class="l"><span class="t">Your choices</span><span class="d">Manage promotional email and notification preferences in Account → Notifications.</span></div></div>
+        </div>
+        <div style="margin-top:18px;"><button class="btn-primary" onclick="closeModal('privacyModal')">Got It</button></div>
+      </div>
+    </div>
+
+    <!-- ================= FIND BOOKING ================= -->
+    <div class="modal-backdrop" id="findBookingModal" onclick="backdropClose(event,'findBookingModal')">
+      <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="Find an existing booking">
+        <div class="sheet-handle"></div>
+        <div class="modal-head"><div><h2>Find Existing Booking</h2><p>Enter the email or member ID used when you booked.</p></div><button class="close-x" onclick="closeModal('findBookingModal')" aria-label="Close">×</button></div>
+        <div class="field"><label for="findBookingInput">Email or Member ID</label><div class="input-wrap"><input id="findBookingInput" placeholder="you@example.com or TM-849201" /></div></div>
+        <div id="findBookingError" class="field-error">Please enter an email or member ID.</div>
+        <div style="margin-top:16px;"><button class="btn-primary" onclick="submitFindBooking()">Find Booking</button></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+  <script>
+    const STORAGE_KEY='trivo_m_app_v1';
+    const DEMO_PASSWORD='TrivoM123!';
+    function hashPassword(p){let h=5381;p=String(p||'');for(let i=0;i<p.length;i++){h=((h<<5)+h+p.charCodeAt(i))>>>0;}return 'h'+h.toString(36);}
+    function generateMemberId(){return 'TM-'+String(Math.floor(100000+Math.random()*900000));}
+    function defaultUser(){return {firstName:'Alex',lastName:'Morgan',email:'alex.morgan@example.com',phone:'+1 555 204 8891',country:'USA',zip:'10001',address:'245 W 18th St, Apt 4B',memberId:'TM-849201',cleanings:0,points:500,passwordHash:hashPassword(DEMO_PASSWORD),passwordUpdatedAt:new Date().toISOString()};}
+    function defaultState(){return {
+      signedIn:false,user:defaultUser(),
+      prefs:{entry:'Smart Lock PIN',products:'Standard Hospital-Grade',pets:'No pets',focusAreas:'',biometrics:false,cleaningAlerts:true,pointsAlerts:true,promoAlerts:false},
+      payments:[{id:'c1',brand:'Visa',last4:'4242',name:'Alex Morgan',default:true}],
+      bookings:[],chats:{},saved:[],query:'',filter:'all',activeTab:'home',pendingBooking:null,recoveryStep:1
+    };}
+    function loadState(){
+      try{
+        const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return defaultState();
+        const p=JSON.parse(raw),b=defaultState();
+        return {...b,...p,user:{...b.user,...(p.user||{})},prefs:{...b.prefs,...(p.prefs||{})},
+          payments:Array.isArray(p.payments)?p.payments:b.payments,
+          bookings:Array.isArray(p.bookings)?p.bookings:[],
+          chats:(p.chats&&typeof p.chats==='object')?p.chats:{},
+          saved:Array.isArray(p.saved)?p.saved:[],
+          signedIn:!!p.signedIn};
+      }catch(e){return defaultState();}
+    }
+    function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}}
+    let state=loadState();
+
+    const SERVICES=[
+      {id:'signature-reset',name:'Signature Home Reset',cat:'Home',price:129,points:500,img:'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=75',desc:'A complete top-to-bottom refresh for every room.'},
+      {id:'deep-sanitizing',name:'Deep Sanitizing Clean',cat:'Deep',price:179,points:1000,img:'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=75',desc:'Hospital-grade disinfection of high-touch surfaces.'},
+      {id:'post-event',name:'Post-Event Refresh',cat:'Home',price:199,points:750,img:'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=75',desc:'Reset your space after guests, parties, or celebrations.'},
+      {id:'botanical',name:'Eco-Friendly Botanical Clean',cat:'Home',price:159,points:2000,img:'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=75',desc:'Plant-derived products. Earn 2,000 points on green visits.'},
+      {id:'move-out',name:'Move-In / Move-Out White-Glove Reset',cat:'Specialty',price:249,points:1500,img:'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1000&q=75',desc:'Member favorite: 20% off a pristine fresh start.'},
+      {id:'office',name:'Office & Studio Care',cat:'Commercial',price:189,points:800,img:'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=75',desc:'Impeccable workspaces, minimal disruption.'},
+      {id:'standard-clean',name:'Standard Clean',cat:'Home',price:99,points:300,img:'https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=1000&q=75',desc:'Essential care for a consistently spotless home.'},
+      {id:'deep-clean',name:'Deep Clean',cat:'Deep',price:169,points:2500,img:'https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=1000&q=75',desc:'Detail work for kitchens, baths, and overlooked corners.'},
+      {id:'recurring-care',name:'Weekly Recurring Care',cat:'Home',price:119,points:1000,img:'https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1000&q=75',desc:'Your regular clean, with 1,000 points every visit.'},
+      {id:'same-day',name:'Same-Day Express',cat:'Home',price:149,points:500,img:'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=75',desc:'Fast, flawless help when you need it today.'},
+      {id:'upholstery',name:'Upholstery & Carpet',cat:'Specialty',price:139,points:600,img:'https://images.unsplash.com/photo-1600166898405-da9535204843?auto=format&fit=crop&w=1000&q=75',desc:'Fabric care that revives your favorite pieces.'},
+      {id:'windows',name:'Window & Exterior',cat:'Specialty',price:129,points:600,img:'https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=1000&q=75',desc:'Streak-free glass and a polished exterior.'}
+    ];
+    const ADDONS={'Inside Fridge':{price:25,points:150},'Inside Oven':{price:30,points:200},'Laundry Fold':{price:20,points:120}};
+    const SIZE_MULT={'Studio':0,'1–2 Bed':20,'3–4 Bed':55,'5+ Bed / Commercial':110};
+    const SPECIALISTS=['Maya R.','Jordan T.','Priya S.','Elena K.','Marcus D.'];
+
+    function $(id){return document.getElementById(id);}
+    function showToast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>t.classList.remove('show'),2300);}
+    function showSaveBanner(msg='Saved'){const b=$('saveBanner');if(!b)return;b.textContent=msg;b.classList.add('show');clearTimeout(window.__saveTimer);window.__saveTimer=setTimeout(()=>b.classList.remove('show'),1800);}
+    function setFieldError(id,msg){const el=$(id);if(!el)return;el.textContent=msg||'';el.classList.toggle('show',!!msg);const wrap=$('wrap-'+id.replace(/^err-/,''));if(wrap)wrap.classList.toggle('invalid',!!msg);}
+    function setVal(id,v){const el=$(id);if(el&&el.value!==(v==null?'':String(v)))el.value=v==null?'':String(v);}
+    function syncToggle(id,on){const el=$(id);if(!el)return;el.classList.toggle('on',!!on);el.setAttribute('aria-checked',String(!!on));}
+    function normalizeId(v){return String(v||'').replace(/[\s-]/g,'').toUpperCase();}
+    function memberTier(n){
+      n=Number(n)||0;
+      if(n>=30)return{label:'Platinum',short:'Platinum',next:'Top tier reached',pct:100,to:30};
+      if(n>=15)return{label:'Gold',short:'Gold',next:`${30-n} cleanings to Platinum`,pct:Math.round(n/30*100),to:30};
+      if(n>=5)return{label:'Silver',short:'Silver',next:`${15-n} cleanings to Gold`,pct:Math.round(n/15*100),to:15};
+      return{label:'Member',short:'Member',next:`${5-n} cleanings to Silver`,pct:Math.round(n/5*100),to:5};
+    }
+    function getService(id){return SERVICES.find(s=>s.id===id)||SERVICES[0];}
+    function fullName(){return ((state.user.firstName||'')+' '+(state.user.lastName||'')).trim()||'Member';}
+
+    function goTab(tab){
+      state.activeTab=tab;
+      document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+      const el=$('screen-'+tab);if(el)el.classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.tab===tab));
+      closeChat(false);
+      if(tab==='book'&&state.query.trim())showSearchResults();else if(tab==='book')showExplore();
+      window.scrollTo({top:0,behavior:'instant'});
+      saveState();
+    }
+    function showExplore(){$('bookExplore').classList.remove('hidden');$('bookResults').classList.add('hidden');}
+    function showSearchResults(){$('bookExplore').classList.add('hidden');$('bookResults').classList.remove('hidden');renderListings();}
+
+    function updateAuthUI(){
+      const inSession=!!state.signedIn;
+      ['home','bookings','saved','account'].forEach(t=>{
+        const loggedOut=$(`${t}-logged-out`),loggedIn=$(`${t}-logged-in`);
+        if(loggedOut)loggedOut.classList.toggle('hidden',inSession);
+        if(loggedIn)loggedIn.classList.toggle('hidden',!inSession);
+      });
+      ['bookAuthBtn','bookingsAuthBtn','savedAuthBtn','accountAuthBtn'].forEach(id=>{
+        const b=$(id);if(!b)return;
+        if(inSession){b.innerHTML='Account';b.onclick=()=>goTab('account');}
+        else{b.innerHTML='Sign In <span class="arrow">→</span>';b.onclick=()=>openSignIn();}
+      });
+      $('chatsTopBtn').classList.toggle('hidden',!inSession);
+      $('homeMemberName').textContent=fullName();
+      $('homeCleanings').textContent=state.user.cleanings||0;
+      $('homePoints').textContent=(state.user.points||0).toLocaleString();
+      $('accountName').textContent=fullName();
+      $('accountPoints').textContent=(state.user.points||0).toLocaleString();
+      $('accountCleanings').textContent=state.user.cleanings||0;
+      $('memberNumberText').textContent=state.user.memberId||generateMemberId();
+      const tier=memberTier(state.user.cleanings);
+      $('accountTierLabel').textContent=tier.label;
+      $('cleaningsRing').style.setProperty('--pct',tier.pct);
+      $('cleaningsRingText').textContent=tier.pct+'%';
+      setVal('profileFirstName',state.user.firstName);setVal('profileLastName',state.user.lastName);
+      setVal('profileEmail',state.user.email);setVal('profilePhone',state.user.phone);
+      setVal('profileAddress',state.user.address);setVal('profileZip',state.user.zip);
+      setVal('prefEntry',state.prefs.entry);setVal('prefProducts',state.prefs.products);
+      setVal('prefPets',state.prefs.pets);setVal('prefFocus',state.prefs.focusAreas);
+      syncToggle('prefBio',state.prefs.biometrics);
+      syncToggle('prefCleaningAlerts',state.prefs.cleaningAlerts);
+      syncToggle('prefPointsAlerts',state.prefs.pointsAlerts);
+      syncToggle('prefPromoAlerts',state.prefs.promoAlerts);
+      syncToggle('bioToggleSignIn',state.prefs.biometrics);
+      $('emailVerifiedPill').textContent=state.user.email?'Verified':'Unverified';
+      $('emailVerifiedPill').className='pill '+(state.user.email?'ok':'warn');
+      $('passwordMeta').textContent=state.user.passwordUpdatedAt?'Last updated '+new Date(state.user.passwordUpdatedAt).toLocaleDateString():'Set a password';
+      renderBookings();renderSaved();renderPayments();maybeShowBioQuickSignIn();
+    }
+    function openModal(id){const el=$(id);if(!el)return;el.classList.add('open');document.body.style.overflow='hidden';}
+    function closeModal(id){const el=$(id);if(!el)return;el.classList.remove('open');if(!document.querySelector('.modal-backdrop.open'))document.body.style.overflow='';}
+    function backdropClose(e,id){if(e.target&&e.target.id===id)closeModal(id);}
+    function openSignIn(){hideRecovery();setFieldError('err-signInEmail','');setFieldError('err-signInPassword','');$('signInError').classList.remove('show');$('capsWarn').classList.remove('show');$('hint-signInEmail').classList.remove('show');openModal('signInModal');maybeShowBioQuickSignIn();}
+    function openJoin(){['firstName','lastName','zip','phone','joinEmail','joinPassword','confirmPassword'].forEach(id=>setFieldError('err-'+id,''));$('joinError').classList.remove('show');openModal('joinModal');}
+    function togglePassword(id,btn){const input=$(id),show=input.type==='password';input.type=show?'text':'password';btn.textContent=show?'Hide':'Show';}
+    function toggleSwitch(el){const on=!el.classList.contains('on');el.classList.toggle('on',on);el.setAttribute('aria-checked',String(on));}
+    function toggleCheck(el){const on=!el.classList.contains('checked');el.classList.toggle('checked',on);el.setAttribute('aria-checked',String(on));el.innerHTML=on?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>':'';}
+    function checkCaps(e){const warn=$('capsWarn');if(!warn)return;warn.classList.toggle('show',!!(e.getModifierState&&e.getModifierState('CapsLock')));}
+
+    function persistBiometricPref(el){state.prefs.biometrics=el.classList.contains('on');saveState();showToast(state.prefs.biometrics?'Biometrics enabled for this device':'Biometrics disabled');maybeShowBioQuickSignIn();}
+    function maybeShowBioQuickSignIn(){const can=!!state.prefs.biometrics&&!!localStorage.getItem(STORAGE_KEY)&&!state.signedIn;$('bioQuickWrap').classList.toggle('hidden',!can);$('bioHomeBar').classList.toggle('hidden',!can);}
+    function finishSignIn(msg){
+      state.signedIn=true;saveState();closeModal('signInModal');closeModal('joinModal');updateAuthUI();
+      showToast(msg);goTab('home');
+      if(state.pendingBooking){const p=state.pendingBooking;state.pendingBooking=null;saveState();setTimeout(()=>openBooking(p.serviceId,p),300);}
+    }
+    function handleBiometricSignIn(){if(!state.prefs.biometrics){showToast('Enable biometrics first');return;}finishSignIn('Signed in with biometrics');}
+    function demoSignIn(){const d=defaultUser();state.user.email=d.email;state.user.passwordHash=d.passwordHash;state.user.memberId=d.memberId;finishSignIn('Welcome back, Demo Member');}
+    function quickFillDemo(){setVal('signInEmail',state.user.email||defaultUser().email);setVal('signInPassword',DEMO_PASSWORD);validateIdentifierLive();validatePasswordLive();showToast('Demo credentials filled — tap Sign In');}
+    function validateIdentifierLive(){
+      const v=$('signInEmail').value.trim();const hint=$('hint-signInEmail');
+      if(!v){setFieldError('err-signInEmail','');hint.classList.remove('show');return false;}
+      const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||/^(TM-?)?\d{6}$/i.test(v);
+      if(ok){setFieldError('err-signInEmail','');hint.classList.add('show');return true;}
+      setFieldError('err-signInEmail','Enter a valid email or Member ID (TM-123456).');hint.classList.remove('show');return false;
+    }
+    function validatePasswordLive(){
+      const p=$('signInPassword').value;
+      if(!p){setFieldError('err-signInPassword','');return false;}
+      if(p.length<8){setFieldError('err-signInPassword','Password must be at least 8 characters.');return false;}
+      setFieldError('err-signInPassword','');return true;
+    }
+    function handleSignIn(){
+      const id=$('signInEmail').value.trim(),pass=$('signInPassword').value;
+      const idOk=validateIdentifierLive(),pwOk=validatePasswordLive();
+      const matchesId=id.toLowerCase()===String(state.user.email||'').toLowerCase()||normalizeId(id)===normalizeId(state.user.memberId);
+      if(!idOk||!pwOk){$('signInError').textContent='Please correct the highlighted fields.';$('signInError').classList.add('show');return;}
+      if(!matchesId||hashPassword(pass)!==state.user.passwordHash){
+        $('signInError').textContent="We couldn't match those credentials. Use demo quick-fill to test.";$('signInError').classList.add('show');return;
+      }
+      $('signInError').classList.remove('show');
+      state.prefs.biometrics=$('bioToggleSignIn').classList.contains('on');saveState();
+      const btn=$('signInSubmit');btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Signing in…';
+      setTimeout(()=>{btn.disabled=false;btn.textContent='Sign In';finishSignIn('Signed in successfully');},650);
+    }
+
+    function showRecovery(){$('signInMain').classList.add('hidden');$('recoveryFlow').classList.remove('hidden');$('recoveryError').classList.remove('show');}
+    function hideRecovery(){const r=$('recoveryFlow');if(r)r.classList.add('hidden');const m=$('signInMain');if(m)m.classList.remove('hidden');const s=$('recoveryStep2');if(s)s.classList.add('hidden');const b=$('recoveryActionBtn');if(b)b.textContent='Send verification code';state.recoveryStep=1;}
+    function handleRecovery(){
+      const err=$('recoveryError');
+      if(state.recoveryStep===1){
+        const v=$('recoveryEmail').value.trim();
+        const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||v.replace(/\D/g,'').length>=7;
+        if(!ok){err.textContent='Enter a valid email or phone number.';err.classList.add('show');return;}
+        err.classList.remove('show');$('recoveryStep2').classList.remove('hidden');$('recoveryActionBtn').textContent='Reset password';state.recoveryStep=2;
+        showToast('Verification code sent (demo: 123456)');return;
+      }
+      const code=$('recoveryCode').value.trim(),np=$('recoveryNewPass').value;
+      if(code.length<6||np.length<8){err.textContent='Enter the 6-digit code and a new password (8+ characters).';err.classList.add('show');return;}
+      err.classList.remove('show');state.user.passwordHash=hashPassword(np);state.user.passwordUpdatedAt=new Date().toISOString();saveState();hideRecovery();showToast('Password reset. Please sign in.');
+    }
+
+    function passwordScore(p){let s=0;if(p.length>=8)s++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p)&&/\d/.test(p))s++;if(/[^A-Za-z0-9]/.test(p)||p.length>=12)s++;return s;}
+    function updatePasswordStrength(){
+      const p=$('joinPassword').value||'',score=passwordScore(p);
+      ['pwBar1','pwBar2','pwBar3'].forEach((id,i)=>{const el=$(id);el.className=i<score?(score===3?'good':'on'):'';});
+      $('pwLen').className=p.length>=8?'ok':'';
+      $('pwMix').className=(/[a-z]/.test(p)&&/[A-Z]/.test(p)&&/\d/.test(p))?'ok':'';
+      $('pwSym').className=(/[^A-Za-z0-9]/.test(p)||p.length>=12)?'ok':'';
+      if(p)setFieldError('err-joinPassword',score<2?'Choose a stronger password (8+ characters with a number).':'');
+    }
+    function handleJoin(){
+      const first=$('firstName').value.trim(),last=$('lastName').value.trim(),zip=$('zip').value.trim();
+      const phone=$('phone').value.trim(),email=$('joinEmail').value.trim(),pass=$('joinPassword').value,confirm=$('confirmPassword').value;
+      const emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),phoneOk=phone.replace(/\D/g,'').length>=7;
+      let firstError='';
+      if(!first){setFieldError('err-firstName','First name is required.');firstError=firstError||'Please complete all required fields.';}
+      if(!last){setFieldError('err-lastName','Last name is required.');firstError=firstError||'Please complete all required fields.';}
+      if(!zip){setFieldError('err-zip','Zip/Postal code is required.');firstError=firstError||'Please complete all required fields.';}
+      if(!phoneOk){setFieldError('err-phone','Enter a valid phone number.');firstError=firstError||'Please enter a valid phone number.';}
+      if(!emailOk){setFieldError('err-joinEmail','Enter a valid email address.');firstError=firstError||'Please enter a valid email address.';}
+      if(passwordScore(pass)<2){setFieldError('err-joinPassword','Choose a stronger password (8+ characters with a number).');firstError=firstError||'Please choose a stronger password.';}
+      if(pass!==confirm){setFieldError('err-confirmPassword','Passwords must match.');firstError=firstError||'Passwords must match.';}
+      if(firstError){$('joinError').textContent=firstError;$('joinError').classList.add('show');return;}
+      $('joinError').classList.remove('show');
+      state.user={...defaultUser(),firstName:first,lastName:last,country:$('country').value,zip,
+        phone:$('phoneCode').value+' '+phone,email,memberId:generateMemberId(),cleanings:0,points:500,
+        passwordHash:hashPassword(pass),passwordUpdatedAt:new Date().toISOString()};
+      state.prefs.biometrics=$('bioToggleJoin').classList.contains('on');
+      state.prefs.promoAlerts=$('marketingCheck').classList.contains('checked');
+      finishSignIn(`Welcome to Trivo-M, ${first}!`);
+    }
+    function signOut(){state.signedIn=false;state.activeTab='home';saveState();closeChat(false);updateAuthUI();goTab('home');showToast('Signed out');}
+
+    function copyMemberId(){const text=state.user.memberId||'';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>showToast('Member ID copied')).catch(()=>fallbackCopy(text));}else fallbackCopy(text);}
+    function fallbackCopy(text){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');showToast('Member ID copied');}catch(e){showToast('Member ID: '+text);}document.body.removeChild(ta);}
+
+    function openRewards(){renderRewards();openModal('rewardsModal');}
+    function renderRewards(){
+      const tier=memberTier(state.user.cleanings);
+      $('rewardPoints').textContent=(state.user.points||0).toLocaleString()+' pts';
+      $('rewardCleanings').textContent=`${state.user.cleanings||0} cleanings booked · ${tier.label} tier`;
+      $('rewardTier').textContent=tier.label;
+      const tiers=[['Member',0],['Silver',5],['Gold',15],['Platinum',30]];
+      const currentIndex=tiers.findIndex(t=>t[0]===tier.label);
+      $('tierSteps').innerHTML=tiers.map((t,i)=>`<div class="tier-step ${i===currentIndex?'current':''}"><div class="tier-dot">${i<currentIndex?'✓':i+1}</div><div><div class="t">${t[0]}</div><div class="s">${t[0]==='Member'?'Welcome to Trivo-M':t[1]+'+ cleanings booked'}</div></div><div><span class="pill ${i<=currentIndex?'coral':''}">${i<currentIndex?'Unlocked':i===currentIndex?'Current':'Locked'}</span></div></div>`).join('');
+    }
+    function todayString(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);}
+    function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    let bookingDraft={serviceId:'signature-reset',size:'1–2 Bed',addons:[],slot:'10:00 – 12:00'};
+    function openBooking(serviceId,preset){
+      const svc=getService(serviceId);
+      bookingDraft={serviceId,size:(preset&&preset.size)||'1–2 Bed',addons:(preset&&preset.addons)?[...preset.addons]:[],slot:(preset&&preset.slot)||'10:00 – 12:00'};
+      $('bookingTitle').textContent=svc.name;
+      $('bookingSubtitle').textContent=svc.desc;
+      setVal('bookingDate',(preset&&preset.date)||todayString());
+      setVal('bookingAddress',(preset&&preset.address)||state.user.address||'');
+      document.querySelectorAll('#sizeOptions .option').forEach(el=>el.classList.toggle('active',el.dataset.size===bookingDraft.size));
+      document.querySelectorAll('#slotOptions .slot').forEach(el=>el.classList.toggle('active',el.dataset.slot===bookingDraft.slot));
+      document.querySelectorAll('#addonOptions .option').forEach(el=>el.classList.toggle('active',bookingDraft.addons.includes(el.dataset.addon)));
+      setFieldError('err-bookingAddress','');$('bookingError').classList.remove('show');
+      updateBookingSummary();openModal('bookingModal');
+    }
+    function selectOption(el,type){
+      if(type==='addon'){
+        const name=el.dataset.addon,idx=bookingDraft.addons.indexOf(name);
+        if(idx>=0)bookingDraft.addons.splice(idx,1);else bookingDraft.addons.push(name);
+        el.classList.toggle('active');
+      }else{
+        bookingDraft[type]=el.dataset[type];
+        el.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===el));
+      }
+      updateBookingSummary();
+    }
+    function bookingTotals(){
+      const svc=getService(bookingDraft.serviceId);
+      const extra=(SIZE_MULT[bookingDraft.size]||0)+bookingDraft.addons.reduce((s,a)=>s+(ADDONS[a]?ADDONS[a].price:0),0);
+      const points=(svc.points||0)+bookingDraft.addons.reduce((s,a)=>s+(ADDONS[a]?ADDONS[a].points:0),0);
+      return{base:svc.price,extra,points,total:svc.price+extra};
+    }
+    function updateBookingSummary(){const t=bookingTotals();$('summaryBase').textContent='$'+t.base;$('summaryAddons').textContent='$'+t.extra;$('summaryPoints').textContent='+'+t.points.toLocaleString()+' pts';$('summaryTotal').textContent='$'+t.total;}
+    function confirmBooking(){
+      const address=$('bookingAddress').value.trim(),date=$('bookingDate').value;
+      if(!address){setFieldError('err-bookingAddress','Please add a service address.');return;}
+      if(!date){$('bookingError').textContent='Please choose a date.';$('bookingError').classList.add('show');return;}
+      if(!state.signedIn){
+        state.pendingBooking={serviceId:bookingDraft.serviceId,size:bookingDraft.size,addons:[...bookingDraft.addons],slot:bookingDraft.slot,date,address};
+        saveState();closeModal('bookingModal');openSignIn();showToast('Sign in to confirm your cleaning');return;
+      }
+      const t=bookingTotals(),svc=getService(bookingDraft.serviceId),specialist=SPECIALISTS[Math.floor(Math.random()*SPECIALISTS.length)];
+      const b={id:'B'+Date.now().toString(36).toUpperCase(),ref:'TRV-'+Math.floor(100000+Math.random()*900000),
+        serviceId:svc.id,name:svc.name,img:svc.img,size:bookingDraft.size,addons:[...bookingDraft.addons],
+        date,time:bookingDraft.slot,address,specialist,smartLock:state.prefs.entry==='Smart Lock PIN',
+        points:t.points,price:t.total,status:'Upcoming'};
+      state.bookings.unshift(b);
+      state.user.points=(state.user.points||0)+t.points;
+      state.user.cleanings=(state.user.cleanings||0)+1;
+      const now=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+      state.chats[b.id]=[{from:'specialist',text:`Hi ${state.user.firstName||'there'}! I'm ${specialist}, your Trivo-M specialist for ${date} at ${bookingDraft.slot}. I'll confirm entry details here before I arrive.`,time:now}];
+      saveState();closeModal('bookingModal');closeChat(false);updateAuthUI();goTab('bookings');
+      showToast(`Booking confirmed · +${t.points.toLocaleString()} pts`);
+    }
+
+    function renderBookings(){
+      const list=$('bookingList'),empty=$('bookingEmpty');if(!list||!empty)return;
+      const bs=state.signedIn?(state.bookings||[]):[];
+      empty.classList.toggle('hidden',bs.length>0);
+      list.innerHTML=bs.map(b=>{
+        const date=new Date(b.date+'T12:00:00').toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'});
+        return `<article class="booking-card">
+          <div class="booking-head">
+            <img class="booking-thumb" src="${b.img}" alt="${escapeHtml(b.name)}" loading="lazy" />
+            <div class="booking-body">
+              <span class="pill coral">${escapeHtml(b.status||'Upcoming')}</span>
+              <h3>${escapeHtml(b.name)}</h3>
+              <p>Confirmation ${escapeHtml(b.ref||'')} · ${escapeHtml(b.size||'')}</p>
+            </div>
+          </div>
+          <div class="booking-meta">
+            <div><span class="k">Arrival window</span><span class="v">${date} · ${escapeHtml(b.time||'')}</span></div>
+            <div><span class="k">Specialist</span><span class="v">${escapeHtml(b.specialist||'To be assigned')}</span></div>
+            <div><span class="k">Smart Lock</span><span class="v"><span class="pill ${b.smartLock?'ok':'warn'}">${b.smartLock?'Ready':'Not enabled'}</span></span></div>
+            <div><span class="k">Points earned</span><span class="v">+${(b.points||0).toLocaleString()} pts</span></div>
+          </div>
+          <div class="booking-actions">
+            <button class="mini-btn white" onclick="openChat('${b.id}')">Chat With Specialist</button>
+            <button class="mini-btn" onclick="showToast('Reschedule request sent (demo)')">Reschedule</button>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    let activeChat=null;
+    function openChat(id){
+      if(!state.signedIn){openSignIn();return;}
+      const bs=state.bookings||[];
+      $('bookings-logged-in').classList.add('hidden');$('bookings-logged-out').classList.add('hidden');$('bookings-chat').classList.remove('hidden');
+      if(!bs.length){$('chatEmpty').classList.remove('hidden');$('chatThread').classList.add('hidden');window.scrollTo({top:0,behavior:'instant'});return;}
+      const b=bs.find(x=>x.id===id)||bs[0];activeChat=b.id;
+      if(!state.chats[b.id])state.chats[b.id]=[];
+      $('chatEmpty').classList.add('hidden');$('chatThread').classList.remove('hidden');
+      $('chatSpecialistPill').textContent=b.specialist||'Specialist';
+      $('chatBookingRef').textContent=b.name+' · '+b.date;
+      renderChat();window.scrollTo({top:0,behavior:'instant'});
+    }
+    function closeChat(scroll=true){
+      const c=$('bookings-chat');if(c)c.classList.add('hidden');
+      if(state.signedIn){const li=$('bookings-logged-in');if(li)li.classList.remove('hidden');}
+      if(scroll)window.scrollTo({top:0,behavior:'instant'});
+    }
+    function renderChat(){
+      const msgs=(activeChat&&state.chats[activeChat])||[];
+      $('chatMessages').innerHTML=msgs.map(m=>`<div class="msg-row ${m.from==='me'?'me':'them'}"><div><div class="msg">${escapeHtml(m.text)}</div><div class="msg-time">${escapeHtml(m.time||'')}</div></div></div>`).join('');
+      const thread=$('chatThread');if(thread)thread.scrollTop=thread.scrollHeight;
+    }
+    function sendChatMessage(){
+      const input=$('chatInput'),v=input.value.trim();if(!v||!activeChat)return;
+      const now=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+      state.chats[activeChat].push({from:'me',text:v,time:now});input.value='';saveState();renderChat();
+      const chatId=activeChat;
+      setTimeout(()=>{
+        const b=(state.bookings||[]).find(x=>x.id===chatId);
+        const reply=b&&b.smartLock?"Got it — I'll use the Smart Lock PIN you saved. See you then!":"Thanks for the note. I'll follow your entry instructions exactly.";
+        if(state.chats[chatId]){state.chats[chatId].push({from:'specialist',text:reply,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});saveState();if(activeChat===chatId)renderChat();}
+      },900);
+    }
+    function getFilteredServices(){
+      const q=state.query.trim().toLowerCase();
+      return SERVICES.filter(s=>(!q||[s.name,s.cat,s.desc].join(' ').toLowerCase().includes(q))&&(state.filter==='all'||s.cat===state.filter));
+    }
+    function heartSvg(saved){return `<svg width="20" height="20" viewBox="0 0 24 24" fill="${saved?'currentColor':'none'}"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.4A4 4 0 0119 10c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.7"/></svg>`;}
+    function renderListings(){
+      const list=$('listingList');if(!list)return;
+      const items=getFilteredServices();
+      $('resultsMeta').innerHTML=items.length+' service'+(items.length===1?'':'s')+(state.query?` for “${escapeHtml(state.query)}”`:'');
+      if(!items.length){list.innerHTML='<div class="wish-empty"><h3>No packages found</h3><p>Try a different space or filter.</p></div>';return;}
+      list.innerHTML=items.map(s=>{
+        const saved=state.saved.includes(s.id);
+        return `<article class="listing" onclick="openBooking('${s.id}')">
+          <div class="listing-img">
+            <img src="${s.img}" alt="${escapeHtml(s.name)}" loading="lazy" />
+            <button class="save-btn ${saved?'saved':''}" aria-label="Save package" onclick="event.stopPropagation();toggleSaved('${s.id}')">${heartSvg(saved)}</button>
+          </div>
+          <div class="listing-body">
+            <div class="listing-brand">${escapeHtml(s.cat)} tier</div>
+            <h3 class="listing-name">${escapeHtml(s.name)}</h3>
+            <p class="listing-loc">${escapeHtml(s.desc)}</p>
+            <div class="listing-foot"><div class="price">$${s.price} <span>/ visit</span></div><div class="points-tag">+${s.points.toLocaleString()} pts</div></div>
+          </div>
+        </article>`;
+      }).join('');
+    }
+    function setFilter(filter,btn){state.filter=filter;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===btn));renderListings();saveState();}
+    function clearSearch(){state.query='';setVal('spaceSearch','');$('clearSearch').style.display='none';showExplore();saveState();}
+    function toggleSaved(id){
+      const i=state.saved.indexOf(id);if(i>=0)state.saved.splice(i,1);else state.saved.push(id);
+      saveState();renderListings();renderSaved();showToast(state.saved.includes(id)?'Saved to your list':'Removed from saved');
+    }
+    function renderSaved(){
+      const wrap=$('savedItems'),empty=$('savedEmpty');if(!wrap||!empty)return;
+      const items=SERVICES.filter(s=>state.saved.includes(s.id));
+      empty.classList.toggle('hidden',items.length>0);
+      wrap.innerHTML=items.map(s=>`<article class="listing">
+        <div class="listing-img"><img src="${s.img}" alt="${escapeHtml(s.name)}" loading="lazy" /><button class="save-btn saved" aria-label="Remove from saved" onclick="toggleSaved('${s.id}')">${heartSvg(true)}</button></div>
+        <div class="listing-body"><div class="listing-brand">${escapeHtml(s.cat)} tier</div><h3 class="listing-name">${escapeHtml(s.name)}</h3><p class="listing-loc">${escapeHtml(s.desc)}</p>
+        <div class="listing-foot"><div class="price">$${s.price} <span>/ visit</span></div><button class="mini-btn white" onclick="openBooking('${s.id}')">Book now</button></div></div>
+      </article>`).join('');
+    }
+
+    const PROFILE_IDS={firstName:'profileFirstName',lastName:'profileLastName',email:'profileEmail',phone:'profilePhone',address:'profileAddress',zip:'profileZip'};
+    function saveProfileField(key,input){
+      const id=PROFILE_IDS[key],err='err-'+id,v=input.value.trim();
+      if(key==='email'&&v&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){setFieldError(err,'Enter a valid email address.');setVal(id,state.user.email);return;}
+      if(['firstName','lastName','address','zip'].includes(key)&&!v){setFieldError(err,'This field can’t be empty.');setVal(id,state.user[key]);return;}
+      setFieldError(err,'');state.user[key]=v;saveState();updateAuthUI();showSaveBanner('Profile updated');showToast('Profile updated');
+    }
+    function savePreference(key,value){state.prefs[key]=value;saveState();showSaveBanner('Preference saved');showToast('Preference saved');}
+    function togglePref(key,el){
+      const on=!el.classList.contains('on');syncToggle(el.id,on);state.prefs[key]=on;
+      if(key==='biometrics'){syncToggle('bioToggleSignIn',on);showToast(on?'Biometrics enabled':'Biometrics disabled');}
+      saveState();showSaveBanner('Setting updated');
+    }
+    function renderPayments(){
+      const wrap=$('paymentList');if(!wrap)return;
+      if(!state.payments.length){wrap.innerHTML='<div class="pay-row"><div><div class="t">No saved cards</div><div class="s">Add a card for faster booking.</div></div></div>';return;}
+      wrap.innerHTML=state.payments.map(p=>`<div class="pay-row"><div><div class="t">${escapeHtml(p.brand)} •••• ${escapeHtml(p.last4)}</div><div class="s">${escapeHtml(p.name||'')}${p.default?' · Default':''}</div></div><div>${p.default?'<span class="pill ok">Default</span>':`<button class="mini-btn" onclick="setDefaultPayment('${p.id}')">Set default</button>`}</div></div>`).join('');
+    }
+    function addPaymentMethod(){
+      const name=$('cardName').value.trim()||fullName(),num=$('cardNumber').value.replace(/\D/g,'');
+      if(num.length<12){showToast('Enter a valid card number (demo)');return;}
+      state.payments.push({id:'c'+Date.now(),brand:num.startsWith('4')?'Visa':num.startsWith('5')?'Mastercard':'Card',last4:num.slice(-4),name,default:state.payments.length===0});
+      $('cardName').value='';$('cardNumber').value='';saveState();renderPayments();showSaveBanner('Card saved');
+    }
+    function setDefaultPayment(id){state.payments=(state.payments||[]).map(p=>({...p,default:p.id===id}));saveState();renderPayments();showSaveBanner('Default payment updated');}
+    function openPasswordModal(){setVal('currentPass','');setVal('newPass','');setVal('confirmNewPass','');$('passwordModalError').classList.remove('show');openModal('passwordModal');}
+    function submitPasswordChange(){
+      const cur=$('currentPass').value,np=$('newPass').value,cf=$('confirmNewPass').value,err=$('passwordModalError');
+      if(hashPassword(cur)!==state.user.passwordHash){err.textContent='Your current password is incorrect.';err.classList.add('show');return;}
+      if(np.length<8){err.textContent='New password must be at least 8 characters.';err.classList.add('show');return;}
+      if(np!==cf){err.textContent='New passwords must match.';err.classList.add('show');return;}
+      err.classList.remove('show');state.user.passwordHash=hashPassword(np);state.user.passwordUpdatedAt=new Date().toISOString();saveState();closeModal('passwordModal');updateAuthUI();showToast('Password updated');
+    }
+    function openPrivacyModal(){openModal('privacyModal');}
+    function openFindBooking(){setVal('findBookingInput','');$('findBookingError').classList.remove('show');openModal('findBookingModal');}
+    function submitFindBooking(){
+      const v=$('findBookingInput').value.trim(),ok=v.toLowerCase()===String(state.user.email||'').toLowerCase()||normalizeId(v)===normalizeId(state.user.memberId);
+      if(!v){$('findBookingError').textContent='Please enter an email or member ID.';$('findBookingError').classList.add('show');return;}
+      if(!ok){$('findBookingError').textContent='We couldn’t find that booking. Try the email or Member ID used to book.';$('findBookingError').classList.add('show');return;}
+      $('findBookingError').classList.remove('show');closeModal('findBookingModal');
+      if(!state.signedIn){openSignIn();showToast('Sign in to view your booking');}else{goTab('bookings');showToast('Booking found in your account');}
+    }
+
+    // Live validation and input wiring
+    $('signInEmail').addEventListener('input',validateIdentifierLive);
+    $('signInPassword').addEventListener('input',e=>{validatePasswordLive();checkCaps(e);});
+    $('confirmPassword').addEventListener('input',()=>{const p=$('joinPassword').value,c=$('confirmPassword').value;setFieldError('err-confirmPassword',c&&p!==c?'Passwords must match.':'');});
+    $('spaceSearch').addEventListener('input',e=>{state.query=e.target.value;$('clearSearch').style.display=state.query?'':'none';if(state.query.trim())showSearchResults();else showExplore();saveState();});
+    $('spaceSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('spaceSearch').blur();}});
+    $('bookingDate').min=todayString();
+    document.addEventListener('focusin',e=>{const t=e.target;if(t&&['INPUT','SELECT','TEXTAREA'].includes(t.tagName))setTimeout(()=>{try{t.scrollIntoView({block:'center',behavior:'smooth'});}catch(_){}},120);});
+    if(window.visualViewport){
+      const onVV=()=>{document.querySelectorAll('.modal-backdrop.open .modal-sheet').forEach(sheet=>{const vv=window.visualViewport,offset=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);sheet.style.paddingBottom=offset>0?(offset+16)+'px':'';});};
+      window.visualViewport.addEventListener('resize',onVV);window.visualViewport.addEventListener('scroll',onVV);
+    }
+    window.addEventListener('load',()=>{
+      if(!state.user.memberId)state.user.memberId=generateMemberId();
+      if(!state.user.passwordHash)state.user.passwordHash=hashPassword(DEMO_PASSWORD);
+      updateAuthUI();showExplore();goTab(state.activeTab||'home');saveState();
+      setTimeout(()=>{const s=$('splash');s.style.opacity='0';setTimeout(()=>s.style.display='none',350);},700);
+    });
+  </script>
+</body>
+</html>

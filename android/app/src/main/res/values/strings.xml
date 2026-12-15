@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Trivo-M</string>
+    <string name="app_name_full">Trivo-M Cleaning</string>
+    <string name="loading">Preparing your spotless space…</string>
+    <string name="no_connection">No connection. Your Trivo-M app needs a network the first time it loads.</string>
+    <string name="retry">Retry</string>
+</resources>

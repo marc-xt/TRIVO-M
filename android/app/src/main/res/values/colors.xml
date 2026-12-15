@@ -1,0 +1,10 @@
+<resources>
+    <color name="obsidian">#1C1C1E</color>
+    <color name="obsidian_light">#2A2A2D</color>
+    <color name="champagne">#E86C3A</color>
+    <color name="champagne_dark">#D45F30</color>
+    <color name="alabaster">#FFFFFF</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="ic_launcher_background">#1C1C1E</color>
+</resources>
